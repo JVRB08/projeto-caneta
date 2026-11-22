@@ -51,6 +51,7 @@ const { videoSrc = "/assets/videos/pen_writing.mp4", class: className = "" } =
     window.addEventListener("load", syncVideoHeightWithMarquee);
     window.addEventListener("resize", syncVideoHeightWithMarquee);
     document.addEventListener("DOMContentLoaded", syncVideoHeightWithMarquee);
+    document.addEventListener("astro:page-load", syncVideoHeightWithMarquee);
     syncVideoHeightWithMarquee();
     setTimeout(syncVideoHeightWithMarquee, 100);
     setTimeout(syncVideoHeightWithMarquee, 500);

@@ -13,10 +13,11 @@ const isCatalogo = pathname.startsWith('/pagina2') || pathname.startsWith('/segu
 const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagina3');
 ---
 
-<!-- Cabeçalho Minimalista ARTOOLS com Menu Responsivo Mobile Sólido -->
+<!-- Cabeçalho Minimalista ARTOOLS com Menu Responsivo Mobile e Diretiva transition:persist -->
 <header
   class="fixed top-0 left-0 w-full z-50 border-b border-stone-200 bg-white transition-colors duration-200"
   id="navbar"
+  transition:persist="main-navbar"
 >
   <div class="max-w-[1440px] mx-auto flex justify-between items-center px-6 md:px-12 py-4">
     
@@ -30,6 +31,7 @@ const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagin
     <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest" aria-label="Menu principal">
       <a
         href="/"
+        id="navLinkInicio"
         class:list={[
           "transition-all py-1 relative",
           isInicio
@@ -42,6 +44,7 @@ const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagin
 
       <a
         href="/pagina2"
+        id="navLinkCatalogo"
         class:list={[
           "transition-all py-1 relative",
           isCatalogo
@@ -54,6 +57,7 @@ const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagin
 
       <a
         href="/produto"
+        id="navLinkProduto"
         class:list={[
           "transition-all py-1 relative",
           isProduto
@@ -100,49 +104,40 @@ const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagin
         <!-- Início -->
         <a
           href="/"
+          id="mobileLinkInicio"
           class:list={[
             "flex items-center justify-between py-5 text-xl font-display transition-colors",
             isInicio ? "text-stone-950 font-bold" : "text-stone-600 hover:text-stone-950 font-medium"
           ]}
         >
           <span>Início</span>
-          {isInicio ? (
-            <span class="w-2.5 h-2.5 rounded-full bg-stone-900" title="Página atual"></span>
-          ) : (
-            <span class="text-stone-400 text-sm font-mono">→</span>
-          )}
+          <span id="mobileDotInicio" class="w-2.5 h-2.5 rounded-full bg-stone-900" style={isInicio ? "" : "display: none;"} title="Página atual"></span>
         </a>
 
         <!-- Catálogo -->
         <a
           href="/pagina2"
+          id="mobileLinkCatalogo"
           class:list={[
             "flex items-center justify-between py-5 text-xl font-display transition-colors",
             isCatalogo ? "text-stone-950 font-bold" : "text-stone-600 hover:text-stone-950 font-medium"
           ]}
         >
           <span>Catálogo</span>
-          {isCatalogo ? (
-            <span class="w-2.5 h-2.5 rounded-full bg-stone-900" title="Página atual"></span>
-          ) : (
-            <span class="text-stone-400 text-sm font-mono">→</span>
-          )}
+          <span id="mobileDotCatalogo" class="w-2.5 h-2.5 rounded-full bg-stone-900" style={isCatalogo ? "" : "display: none;"} title="Página atual"></span>
         </a>
 
         <!-- Detalhes do Produto -->
         <a
           href="/produto"
+          id="mobileLinkProduto"
           class:list={[
             "flex items-center justify-between py-5 text-xl font-display transition-colors",
             isProduto ? "text-stone-950 font-bold" : "text-stone-600 hover:text-stone-950 font-medium"
           ]}
         >
           <span>Detalhes do Produto</span>
-          {isProduto ? (
-            <span class="w-2.5 h-2.5 rounded-full bg-stone-900" title="Página atual"></span>
-          ) : (
-            <span class="text-stone-400 text-sm font-mono">→</span>
-          )}
+          <span id="mobileDotProduto" class="w-2.5 h-2.5 rounded-full bg-stone-900" style={isProduto ? "" : "display: none;"} title="Página atual"></span>
         </a>
 
       </nav>
@@ -165,79 +160,140 @@ const isProduto = pathname.startsWith('/produto') || pathname.startsWith('/pagin
 
 <script is:inline>
   (() => {
-    const toggleBtn = document.getElementById('mobileMenuToggle');
-    const drawer = document.getElementById('mobileMenuDrawer');
-    const hamburgerIcon = document.getElementById('hamburgerIcon');
-    const closeIcon = document.getElementById('closeIcon');
-    const navbar = document.getElementById('navbar');
+    const initNavbar = () => {
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeIcon = document.getElementById('closeIcon');
+      const navbar = document.getElementById('navbar');
 
-    if (!toggleBtn || !drawer || !navbar) return;
+      if (!toggleBtn || !drawer || !navbar) return;
 
-    let isOpen = false;
+      let isOpen = false;
 
-    const updateDrawerPosition = () => {
-      const navHeight = navbar.offsetHeight || 60;
-      drawer.style.top = navHeight + 'px';
-      drawer.style.height = `calc(100dvh - ${navHeight}px)`;
+      const updateDrawerPosition = () => {
+        const navHeight = navbar.offsetHeight || 60;
+        drawer.style.top = navHeight + 'px';
+        drawer.style.height = `calc(100dvh - ${navHeight}px)`;
+      };
+
+      const setMenuState = (open) => {
+        isOpen = open;
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleBtn.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+
+        if (isOpen) {
+          updateDrawerPosition();
+          drawer.classList.remove('hidden');
+          // Força reflow para transição suave
+          void drawer.offsetWidth;
+          drawer.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+          drawer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+          if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+
+          document.documentElement.classList.add('overflow-hidden');
+          document.body.classList.add('overflow-hidden');
+        } else {
+          drawer.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+          drawer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+          if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+
+          document.documentElement.classList.remove('overflow-hidden');
+          document.body.classList.remove('overflow-hidden');
+
+          setTimeout(() => {
+            if (!isOpen) drawer.classList.add('hidden');
+          }, 220);
+        }
+      };
+
+      // Garante que listeners não sejam duplicados se o navbar persistir
+      if (!toggleBtn.dataset.hasListener) {
+        toggleBtn.dataset.hasListener = "true";
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMenuState(!isOpen);
+        });
+
+        // Fechar ao clicar em qualquer link da drawer
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMenuState(false));
+        });
+
+        // Fechar ao pressionar ESC
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isOpen) setMenuState(false);
+        });
+
+        // Fechar se a tela for redimensionada para desktop
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768 && isOpen) {
+            setMenuState(false);
+          } else if (isOpen) {
+            updateDrawerPosition();
+          }
+        });
+      }
+
+      // Atualiza o estado ativo dos links na troca de página (View Transitions)
+      const updateActiveNav = () => {
+        // Fecha drawer se estava aberto ao navegar
+        if (isOpen) setMenuState(false);
+
+        const path = window.location.pathname.replace(/\/$/, '') || '/';
+        const isInicio = path === '/';
+        const isCatalogo = path.startsWith('/pagina2') || path.startsWith('/segunda-pagina');
+        const isProduto = path.startsWith('/produto') || path.startsWith('/pagina3');
+
+        const navItems = [
+          { linkId: 'navLinkInicio', mobileLinkId: 'mobileLinkInicio', dotId: 'mobileDotInicio', active: isInicio },
+          { linkId: 'navLinkCatalogo', mobileLinkId: 'mobileLinkCatalogo', dotId: 'mobileDotCatalogo', active: isCatalogo },
+          { linkId: 'navLinkProduto', mobileLinkId: 'mobileLinkProduto', dotId: 'mobileDotProduto', active: isProduto }
+        ];
+
+        navItems.forEach(({ linkId, mobileLinkId, dotId, active }) => {
+          const deskLink = document.getElementById(linkId);
+          if (deskLink) {
+            if (active) {
+              deskLink.className = 'transition-all py-1 relative text-stone-950 font-bold border-b-2 border-stone-900';
+            } else {
+              deskLink.className = 'transition-all py-1 relative text-stone-400 hover:text-stone-900';
+            }
+          }
+
+          const mobLink = document.getElementById(mobileLinkId);
+          if (mobLink) {
+            if (active) {
+              mobLink.classList.add('text-stone-950', 'font-bold');
+              mobLink.classList.remove('text-stone-600', 'font-medium');
+            } else {
+              mobLink.classList.remove('text-stone-950', 'font-bold');
+              mobLink.classList.add('text-stone-600', 'font-medium');
+            }
+          }
+
+          const dot = document.getElementById(dotId);
+          if (dot) {
+            dot.style.display = active ? 'inline-block' : 'none';
+          }
+        });
+      };
+
+      updateActiveNav();
+      document.addEventListener('astro:page-load', updateActiveNav);
+      document.addEventListener('astro:after-swap', updateActiveNav);
     };
 
-    const setMenuState = (open) => {
-      isOpen = open;
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
-      toggleBtn.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-      drawer.setAttribute('aria-hidden', String(!isOpen));
-
-      if (isOpen) {
-        updateDrawerPosition();
-        drawer.classList.remove('hidden');
-        // Força reflow para transição suave
-        void drawer.offsetWidth;
-        drawer.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
-        drawer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-
-        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
-        if (closeIcon) closeIcon.classList.remove('hidden');
-
-        document.documentElement.classList.add('overflow-hidden');
-        document.body.classList.add('overflow-hidden');
-      } else {
-        drawer.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
-        drawer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-
-        if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
-        if (closeIcon) closeIcon.classList.add('hidden');
-
-        document.documentElement.classList.remove('overflow-hidden');
-        document.body.classList.remove('overflow-hidden');
-
-        setTimeout(() => {
-          if (!isOpen) drawer.classList.add('hidden');
-        }, 220);
-      }
-    };
-
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setMenuState(!isOpen);
-    });
-
-    // Fechar ao clicar em qualquer link da drawer
-    drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuState(false));
-    });
-
-    // Fechar ao pressionar ESC
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen) setMenuState(false);
-    });
-
-    // Fechar se a tela for redimensionada para desktop
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768 && isOpen) {
-        setMenuState(false);
-      } else if (isOpen) {
-        updateDrawerPosition();
-      }
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNavbar);
+    } else {
+      initNavbar();
+    }
+    document.addEventListener('astro:page-load', initNavbar);
   })();
 </script>

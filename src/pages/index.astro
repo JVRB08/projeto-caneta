@@ -5,6 +5,7 @@ import ThoughtCards from '../components/ThoughtCards.astro';
 import MarqueeSection from '../components/MarqueeSection.astro';
 import WritingVideoSection from '../components/WritingVideoSection.astro';
 import TechSpecsSection from '../components/TechSpecsSection.astro';
+import WarpText from '../components/WarpText.astro';
 ---
 
 <Layout>
@@ -154,13 +155,33 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
 
         <div class="max-w-[1440px] mx-auto relative z-10 w-full px-4 sm:px-6 md:px-12">
 
-            <!-- Cabeçalho Expandido da Dobra 02 -->
+            <!-- Cabeçalho Expandido da Dobra 02 com Animação WarpText (React Bits em Astro) -->
             <div class="max-w-6xl mx-auto mb-12 md:mb-16 arch-header-reveal">
-                <!-- Headline em 2 Linhas Ampliada -->
-                <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.02] mb-5">
-                    <span class="block text-stone-900">Engenharia Suíça.</span>
-                    <span class="block text-stone-400 font-medium">Precisão Molecular.</span>
-                </h2>
+                <h2 class="sr-only">Engenharia Suíça. Precisão Molecular.</h2>
+                <WarpText
+                    text={"Engenharia Suíça.\nPrecisão Molecular."}
+                    colors={["#1c1917", "#78716c"]}
+                    warpStrength={0.08}
+                    warpScale={1.7}
+                    speed={0.55}
+                    lens="bulge"
+                    pointerInfluence={0.42}
+                    pointerStrength={0.38}
+                    refraction={0.018}
+                    chromatic={0.35}
+                    idleDrift={0.2}
+                    ripple={true}
+                    clickRipple={true}
+                    intro={true}
+                    fontSize="clamp(2.75rem, 6vw, 5.25rem)"
+                    fontWeight={800}
+                    fontFamily="'Space Grotesk', sans-serif"
+                    letterSpacing="-0.04em"
+                    lineHeight={1.04}
+                    align="left"
+                    height="210px"
+                    class="mb-4"
+                />
 
                 <!-- Subtitle Ampliado -->
                 <p class="font-sans text-base sm:text-lg md:text-xl text-stone-600 font-light max-w-3xl leading-relaxed">
@@ -574,11 +595,12 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
         /* ==========================================================================
            ORQUESTRADOR GERAL
            ========================================================================== */
-        document.addEventListener('DOMContentLoaded', () => {
+        const initHeroPage = () => {
+            const heroTrack = document.getElementById('heroTrack');
+            if (!heroTrack) return;
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             // Elementos DOM
-            const heroTrack = document.getElementById('heroTrack');
             const heroCanvas = document.getElementById('heroCanvas');
             const heroVideo = document.getElementById('heroVideo');
             const heroLeftContent = document.getElementById('heroLeftContent');
@@ -857,6 +879,13 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
                 canvasScrubber.resize();
                 ScrollTrigger.refresh();
             });
-        });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHeroPage);
+        } else {
+            initHeroPage();
+        }
+        document.addEventListener('astro:page-load', initHeroPage);
     </script>
 </Layout>

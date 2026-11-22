@@ -1,6 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
 
 interface PenSpec {
   label: string;
@@ -36,12 +36,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#F3F3F1]",
     status: "Lote Limitado",
-    description: "Chassi cilíndrico minimalista em cerâmica Cerakote branco fosco de toque sedoso e clipe em cromo espelhado.",
+    description:
+      "Chassi cilíndrico minimalista em cerâmica Cerakote branco fosco de toque sedoso e clipe em cromo espelhado.",
     specs: [
       { label: "Ponta", value: "Carbeto Tungstênio" },
       { label: "Tolerância", value: "±0.002 mm" },
-      { label: "Acabamento", value: "Branco Neve" }
-    ]
+      { label: "Acabamento", value: "Branco Neve" },
+    ],
   },
   {
     id: "pen-02",
@@ -55,12 +56,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#18181B]",
     status: "Pré-venda 2026",
-    description: "Corpo facetado octogonal monolítico com revestimento Diamond-Like Carbon preto espacial e grip diamantado industrial.",
+    description:
+      "Corpo facetado octogonal monolítico com revestimento Diamond-Like Carbon preto espacial e grip diamantado industrial.",
     specs: [
       { label: "Ponta", value: "Tungstênio DLC" },
       { label: "Corpo", value: "Octogonal 14.8g" },
-      { label: "Acabamento", value: "Preto Fosco" }
-    ]
+      { label: "Acabamento", value: "Preto Fosco" },
+    ],
   },
   {
     id: "pen-03",
@@ -74,12 +76,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#E6ECF5]",
     status: "Lote Limitado",
-    description: "Caneta esguia em alumínio suíço com anodização iônica azul cobalto profundo e anéis cromados polidos a mão.",
+    description:
+      "Caneta esguia em alumínio suíço com anodização iônica azul cobalto profundo e anéis cromados polidos a mão.",
     specs: [
       { label: "Ponta", value: "Nanoesfera 0.15" },
       { label: "Secagem", value: "0.7s Atômica" },
-      { label: "Acabamento", value: "Azul Cobalto" }
-    ]
+      { label: "Acabamento", value: "Azul Cobalto" },
+    ],
   },
   {
     id: "pen-04",
@@ -93,12 +96,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#EAEAEA]",
     status: "Sob Encomenda",
-    description: "Esculpida em barra maciça de liga aeroespacial Ti-6Al-4V com ranhuras longitudinais usinadas e acionamento bolt-action.",
+    description:
+      "Esculpida em barra maciça de liga aeroespacial Ti-6Al-4V com ranhuras longitudinais usinadas e acionamento bolt-action.",
     specs: [
       { label: "Esfera", value: "Rubí Sintético" },
       { label: "Resistência", value: "Até 400°C" },
-      { label: "Acabamento", value: "Titânio Raw" }
-    ]
+      { label: "Acabamento", value: "Titânio Raw" },
+    ],
   },
   {
     id: "pen-05",
@@ -112,12 +116,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#F7EBEB]",
     status: "Aguardando Lote",
-    description: "Perfil aerodinâmico afunilado em vermelho carmim metálico com grip microtexturizado em preto e ponta agulha de alta vazão.",
+    description:
+      "Perfil aerodinâmico afunilado em vermelho carmim metálico com grip microtexturizado em preto e ponta agulha de alta vazão.",
     specs: [
       { label: "Ponta", value: "Cerâmica Zircônia" },
       { label: "Fluxo", value: "Alta Dinâmica" },
-      { label: "Acabamento", value: "Vermelho Carmim" }
-    ]
+      { label: "Acabamento", value: "Vermelho Carmim" },
+    ],
   },
   {
     id: "pen-06",
@@ -131,12 +136,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#EBF5F0]",
     status: "Próxima Remessa",
-    description: "Laca brilhante verde esmeralda britânica com silhueta executiva robusta, anéis de calibração e clipe em latão acetinado.",
+    description:
+      "Laca brilhante verde esmeralda britânica com silhueta executiva robusta, anéis de calibração e clipe em latão acetinado.",
     specs: [
       { label: "Ponta", value: "Duplo Rolamento" },
       { label: "Calibre", value: "0.5 mm Encorpado" },
-      { label: "Acabamento", value: "Verde Esmeralda" }
-    ]
+      { label: "Acabamento", value: "Verde Esmeralda" },
+    ],
   },
   {
     id: "pen-07",
@@ -150,12 +156,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#F5EFE9]",
     status: "Lote Raro",
-    description: "Fundida em bronze fosforoso naval com chassi hexagonal facetado e peso nobre de 24g. Desenvolve pátina viva natural com o uso.",
+    description:
+      "Fundida em bronze fosforoso naval com chassi hexagonal facetado e peso nobre de 24g. Desenvolve pátina viva natural com o uso.",
     specs: [
       { label: "Liga", value: "Bronze CuSn8" },
       { label: "Corpo", value: "Hexagonal 24g" },
-      { label: "Acabamento", value: "Bronze Naval" }
-    ]
+      { label: "Acabamento", value: "Bronze Naval" },
+    ],
   },
   {
     id: "pen-08",
@@ -169,12 +176,13 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#F9F5EC]",
     status: "Colecionador",
-    description: "Silhueta arquitetônica esbelta com deposição de ouro 24K champagne escovado e estrias diamantadas milimétricas perto da ponta.",
+    description:
+      "Silhueta arquitetônica esbelta com deposição de ouro 24K champagne escovado e estrias diamantadas milimétricas perto da ponta.",
     specs: [
       { label: "Revestimento", value: "Ouro PVD 24K" },
       { label: "Garantia", value: "Vitalícia Numerada" },
-      { label: "Acabamento", value: "Ouro Champagne" }
-    ]
+      { label: "Acabamento", value: "Ouro Champagne" },
+    ],
   },
   {
     id: "pen-09",
@@ -188,26 +196,32 @@ const pens: PenProduct[] = [
     imgFilter: "none",
     bgAtmosphere: "bg-[#F2EDF7]",
     status: "Edição Especial",
-    description: "Caneta geométrica futurista em titânio gunmetal escuro com iridescência roxa-azulada prismática e ponta microscópica de 0.05 mm.",
+    description:
+      "Caneta geométrica futurista em titânio gunmetal escuro com iridescência roxa-azulada prismática e ponta microscópica de 0.05 mm.",
     specs: [
       { label: "Ponta", value: "Nanoesfera 0.05" },
       { label: "Refração", value: "Prismática" },
-      { label: "Acabamento", value: "Violeta Nebula" }
-    ]
-  }
+      { label: "Acabamento", value: "Violeta Nebula" },
+    ],
+  },
 ];
 ---
 
-<Layout title="Catálogo de Produtos — ARTOOLS PRO" description="Conheça a linha completa de instrumentos de calibração micrométrica ARTOOLS PRO.">
+<Layout
+  title="Catálogo de Produtos — ARTOOLS PRO"
+  description="Conheça a linha completa de instrumentos de calibração micrométrica ARTOOLS PRO."
+>
   <main class="min-h-screen pt-28 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto relative z-10">
-
     <!-- Navegação / Voltar -->
     <div class="mb-8">
       <a
         href="/"
         class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stone-500 hover:text-stone-900 transition-colors group"
       >
-        <iconify-icon icon="solar:arrow-left-linear" class="text-sm group-hover:-translate-x-1 transition-transform"></iconify-icon>
+        <iconify-icon
+          icon="solar:arrow-left-linear"
+          class="text-sm group-hover:-translate-x-1 transition-transform"
+        ></iconify-icon>
         <span>Voltar para a Página Inicial</span>
       </a>
     </div>
@@ -226,16 +240,15 @@ const pens: PenProduct[] = [
       </h1>
 
       <p class="font-sans text-base sm:text-lg text-stone-600 leading-relaxed font-light text-left">
-        9 instrumentos com calibração micrométrica suíça. Escolha o calibre, material e perfil hidrodinâmico ideal para o seu traçado.
+        9 instrumentos com calibração micrométrica suíça. Escolha o calibre,
+        material e perfil hidrodinâmico ideal para o seu traçado.
       </p>
     </div>
 
     <!-- Grid com os 9 Cards de Canetas (Cores e Personalidades Diferentes) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
       {pens.map((pen) => (
-        <article
-          class="bg-white border border-stone-200/90 hover:border-stone-400 transition-all duration-300 shadow-xs hover:shadow-xl flex flex-col justify-between overflow-hidden group relative rounded-none"
-        >
+        <article class="bg-white border border-stone-200/90 hover:border-stone-400 transition-all duration-300 shadow-xs hover:shadow-xl flex flex-col justify-between overflow-hidden group relative rounded-none">
           <!-- Topo Visual: Foto Real de Estúdio de Cada Caneta (100% da Área Superior) -->
           <a
             href="/produto"
@@ -259,7 +272,10 @@ const pens: PenProduct[] = [
             <!-- Pílula com Cor & Acabamento da Caneta -->
             <div class="absolute top-3.5 right-3.5 z-10">
               <span class="px-2.5 py-1 bg-white/95 backdrop-blur-sm border border-stone-200 text-stone-800 font-mono text-[10px] uppercase tracking-wider font-medium flex items-center gap-1.5 shadow-xs">
-                <span class="w-2 h-2 rounded-full border border-stone-400/40" style={`background-color: ${pen.colorHex};`}></span>
+                <span
+                  class="w-2 h-2 rounded-full border border-stone-400/40"
+                  style={`background-color: ${pen.colorHex};`}
+                ></span>
                 <span>{pen.colorName}</span>
               </span>
             </div>
@@ -279,7 +295,10 @@ const pens: PenProduct[] = [
               </span>
 
               <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900 tracking-tight leading-snug mb-2">
-                <a href="/produto" class="hover:text-stone-600 transition-colors">
+                <a
+                  href="/produto"
+                  class="hover:text-stone-600 transition-colors"
+                >
                   {pen.name}
                 </a>
               </h2>
@@ -293,7 +312,9 @@ const pens: PenProduct[] = [
                 {pen.specs.map((spec) => (
                   <span class="flex items-center gap-1">
                     <span class="text-stone-400">{spec.label}:</span>
-                    <strong class="font-medium text-stone-800">{spec.value}</strong>
+                    <strong class="font-medium text-stone-800">
+                      {spec.value}
+                    </strong>
                   </span>
                 ))}
               </div>
@@ -317,7 +338,6 @@ const pens: PenProduct[] = [
         </article>
       ))}
     </div>
-
   </main>
 
   <!-- Modal Interativo "Avise-me Quando Chegar" -->
@@ -342,11 +362,17 @@ const pens: PenProduct[] = [
           class="text-stone-400 hover:text-stone-900 transition-colors p-1"
           aria-label="Fechar janela"
         >
-          <iconify-icon icon="solar:close-circle-linear" class="text-xl"></iconify-icon>
+          <iconify-icon
+            icon="solar:close-circle-linear"
+            class="text-xl"
+          ></iconify-icon>
         </button>
       </div>
 
-      <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900 mb-1" id="notifyModalTitle">
+      <h3
+        class="font-display text-xl sm:text-2xl font-bold text-stone-900 mb-1"
+        id="notifyModalTitle"
+      >
         Avise-me quando disponível
       </h3>
       <p class="font-mono text-xs text-stone-500 mb-4" id="notifyProductName">
@@ -356,7 +382,10 @@ const pens: PenProduct[] = [
       <form id="notifyForm" class="space-y-3.5">
         <!-- 1. Nome -->
         <div>
-          <label for="notifyName" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyName"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             Nome Completo
           </label>
           <input
@@ -370,7 +399,10 @@ const pens: PenProduct[] = [
 
         <!-- 2. Telefone -->
         <div>
-          <label for="notifyPhone" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyPhone"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             Telefone / WhatsApp
           </label>
           <input
@@ -384,7 +416,10 @@ const pens: PenProduct[] = [
 
         <!-- 3. E-mail -->
         <div>
-          <label for="notifyEmail" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyEmail"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             E-mail Profissional
           </label>
           <input
@@ -397,7 +432,8 @@ const pens: PenProduct[] = [
         </div>
 
         <p class="text-[10px] text-stone-500 leading-relaxed font-light pt-1">
-          Seus dados serão utilizados exclusivamente para notificação de liberação deste lote.
+          Seus dados serão utilizados exclusivamente para notificação de
+          liberação deste lote.
         </p>
 
         <div class="flex items-center justify-end gap-3 pt-2">
@@ -425,8 +461,12 @@ const pens: PenProduct[] = [
       </form>
 
       <!-- Mensagem de Sucesso Instantânea -->
-      <div id="notifySuccessMsg" class="hidden mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono">
-        ✓ Perfeito! Registramos seu e-mail. Você será notificado em primeira mão.
+      <div
+        id="notifySuccessMsg"
+        class="hidden mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono"
+      >
+        ✓ Perfeito! Registramos seu e-mail. Você será notificado em primeira
+        mão.
       </div>
     </div>
   </div>
@@ -434,47 +474,49 @@ const pens: PenProduct[] = [
   <!-- Script Interativo do Modal de Notificação -->
   <script is:inline>
     function openNotifyModal(productName) {
-      const modal = document.getElementById('notifyModalBackdrop');
-      const box = document.getElementById('notifyModalBox');
-      const prodEl = document.getElementById('notifyProductName');
-      const form = document.getElementById('notifyForm');
-      const success = document.getElementById('notifySuccessMsg');
-      const nameInput = document.getElementById('notifyName');
-      const phoneInput = document.getElementById('notifyPhone');
-      const emailInput = document.getElementById('notifyEmail');
+      const modal = document.getElementById("notifyModalBackdrop");
+      const box = document.getElementById("notifyModalBox");
+      const prodEl = document.getElementById("notifyProductName");
+      const form = document.getElementById("notifyForm");
+      const success = document.getElementById("notifySuccessMsg");
+      const nameInput = document.getElementById("notifyName");
+      const phoneInput = document.getElementById("notifyPhone");
+      const emailInput = document.getElementById("notifyEmail");
 
       if (!modal || !box) return;
 
       if (prodEl) prodEl.textContent = productName;
-      if (form) form.classList.remove('hidden');
-      if (success) success.classList.add('hidden');
-      if (nameInput) nameInput.value = '';
-      if (phoneInput) phoneInput.value = '';
-      if (emailInput) emailInput.value = '';
+      if (form) form.classList.remove("hidden");
+      if (success) success.classList.add("hidden");
+      if (nameInput) nameInput.value = "";
+      if (phoneInput) phoneInput.value = "";
+      if (emailInput) emailInput.value = "";
 
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      box.classList.remove('translate-y-4');
-      box.classList.add('translate-y-0');
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      box.classList.remove("translate-y-4");
+      box.classList.add("translate-y-0");
 
       setTimeout(() => nameInput?.focus(), 150);
     }
     window.openNotifyModal = openNotifyModal;
 
     function closeNotifyModal() {
-      const modal = document.getElementById('notifyModalBackdrop');
-      const box = document.getElementById('notifyModalBox');
+      const modal = document.getElementById("notifyModalBackdrop");
+      const box = document.getElementById("notifyModalBox");
       if (!modal || !box) return;
 
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      box.classList.add('translate-y-4');
-      box.classList.remove('translate-y-0');
+      modal.classList.add("opacity-0", "pointer-events-none");
+      box.classList.add("translate-y-4");
+      box.classList.remove("translate-y-0");
     }
     window.closeNotifyModal = closeNotifyModal;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const phoneInput = document.getElementById('notifyPhone');
-      phoneInput?.addEventListener('input', (e) => {
-        let val = e.target.value.replace(/\D/g, '');
+    const initPagina2 = () => {
+      const modal = document.getElementById("notifyModalBackdrop");
+      if (!modal) return;
+      const phoneInput = document.getElementById("notifyPhone");
+      phoneInput?.addEventListener("input", (e) => {
+        let val = e.target.value.replace(/\D/g, "");
         if (val.length > 11) val = val.substring(0, 11);
         if (val.length > 6) {
           e.target.value = `(${val.substring(0, 2)}) ${val.substring(2, 7)}-${val.substring(7)}`;
@@ -484,33 +526,39 @@ const pens: PenProduct[] = [
           e.target.value = `(${val}`;
         }
       });
-      const modal = document.getElementById('notifyModalBackdrop');
-      const closeBtn = document.getElementById('closeNotifyModalBtn');
-      const cancelBtn = document.getElementById('cancelNotifyBtn');
-      const form = document.getElementById('notifyForm');
-      const success = document.getElementById('notifySuccessMsg');
+      const closeBtn = document.getElementById("closeNotifyModalBtn");
+      const cancelBtn = document.getElementById("cancelNotifyBtn");
+      const form = document.getElementById("notifyForm");
+      const success = document.getElementById("notifySuccessMsg");
 
-      closeBtn?.addEventListener('click', closeNotifyModal);
-      cancelBtn?.addEventListener('click', closeNotifyModal);
+      closeBtn?.addEventListener("click", closeNotifyModal);
+      cancelBtn?.addEventListener("click", closeNotifyModal);
 
-      modal?.addEventListener('click', (e) => {
+      modal?.addEventListener("click", (e) => {
         if (e.target === modal) closeNotifyModal();
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeNotifyModal();
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeNotifyModal();
       });
 
-      form?.addEventListener('submit', (e) => {
+      form?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (form && success) {
-          form.classList.add('hidden');
-          success.classList.remove('hidden');
+          form.classList.add("hidden");
+          success.classList.remove("hidden");
           setTimeout(() => {
             closeNotifyModal();
           }, 2000);
         }
       });
-    });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPagina2);
+    } else {
+      initPagina2();
+    }
+    document.addEventListener("astro:page-load", initPagina2);
   </script>
 </Layout>

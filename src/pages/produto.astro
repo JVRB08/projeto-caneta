@@ -405,8 +405,9 @@ import Button from '../components/Button.astro';
     }
     window.closeNotifyModal = closeNotifyModal;
 
-    document.addEventListener('DOMContentLoaded', () => {
+    const initProduto = () => {
       const modal = document.getElementById('notifyModalBackdrop');
+      if (!modal) return;
       const closeBtn = document.getElementById('closeNotifyModalBtn');
       const cancelBtn = document.getElementById('cancelNotifyBtn');
       const form = document.getElementById('notifyForm');
@@ -447,6 +448,13 @@ import Button from '../components/Button.astro';
           }, 2000);
         }
       });
-    });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProduto);
+    } else {
+      initProduto();
+    }
+    document.addEventListener('astro:page-load', initProduto);
   </script>
 </Layout>
