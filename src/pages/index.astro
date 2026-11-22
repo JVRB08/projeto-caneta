@@ -64,14 +64,14 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
 
                     <!-- Botões de Ação no Padrão do Design System (Quadrados) -->
                     <div class="flex flex-wrap items-center gap-3.5" id="ctaGroup">
-                        <a href="#buy" id="btnHeroBuy"
+                        <a href="#architectureSection" id="btnHeroExplore"
                             class="bg-stone-900 text-white px-7 py-3 rounded-none font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-stone-800 transition-all cursor-pointer shadow-none">
-                            <span>Comprar Agora</span>
+                            <span>Explorar ↓</span>
                         </a>
 
-                        <a href="#architectureSection" id="btnHeroExplore"
+                        <a href="/pagina2" id="btnHeroBuy"
                             class="bg-white/90 border border-stone-300 text-stone-900 px-7 py-3 rounded-none font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white hover:border-stone-400 transition-all cursor-pointer shadow-none">
-                            <span>Explorar ↓</span>
+                            <span>Saiba Mais</span>
                         </a>
                     </div>
                 </div>
@@ -603,7 +603,7 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
             const modalCloseBtn = document.getElementById('modalCloseBtn');
             const modalOkBtn = document.getElementById('modalOkBtn');
 
-            // Handlers do Modal de Compra
+            // Handlers do Modal de Compra (apenas para botão de compra do nav e botões do modal)
             const openBuyNotice = () => {
                 if (CONFIG.buyUrl && CONFIG.buyUrl.trim() !== "") {
                     window.location.href = CONFIG.buyUrl;
@@ -617,7 +617,7 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
                 modalBox.classList.add('translate-y-4');
             };
 
-            if (btnHeroBuy) btnHeroBuy.addEventListener('click', openBuyNotice);
+            // btnHeroBuy é "Saiba Mais" e navega diretamente para /pagina2
             if (btnNavBuy) btnNavBuy.addEventListener('click', openBuyNotice);
             if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeBuyNotice);
             if (modalOkBtn) modalOkBtn.addEventListener('click', closeBuyNotice);
@@ -761,38 +761,43 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
             // ======================================================================
             const archSection = document.getElementById('architectureSection');
             if (archSection) {
-                const archTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: archSection,
-                        start: "top 85%",
-                        once: true
+                const archHeader = archSection.querySelector('.arch-header-reveal');
+                const archVisual = archSection.querySelector('.arch-visual-card-wrap');
+                const archTopics = archSection.querySelectorAll('.arch-topic-item');
+
+                ScrollTrigger.create({
+                    trigger: archSection,
+                    start: "top 85%",
+                    once: true,
+                    onEnter: () => {
+                        const archTl = gsap.timeline();
+                        if (archHeader) {
+                            archTl.fromTo(archHeader,
+                                { y: 30, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", clearProps: "all" }
+                            );
+                        }
+                        if (archVisual) {
+                            archTl.fromTo(archVisual,
+                                { scale: 0.96, y: 25, opacity: 0 },
+                                { scale: 1, y: 0, opacity: 1, duration: 0.8, ease: "power2.out", clearProps: "all" },
+                                "-=0.5"
+                            );
+                        }
+                        if (archTopics && archTopics.length > 0) {
+                            archTl.fromTo(archTopics,
+                                { x: 25, opacity: 0 },
+                                { x: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: "power2.out", clearProps: "all" },
+                                "-=0.4"
+                            );
+                        }
+                    },
+                    onRefresh: (self) => {
+                        if (self.progress > 0) {
+                            gsap.set([archHeader, archVisual, ...archTopics], { clearProps: "all" });
+                        }
                     }
                 });
-
-                archTl
-                    .from(".arch-header-reveal", {
-                        y: 35,
-                        opacity: 0,
-                        duration: 0.9,
-                        ease: "power2.out",
-                        clearProps: "all"
-                    })
-                    .from(".arch-visual-card-wrap", {
-                        scale: 0.96,
-                        y: 30,
-                        opacity: 0,
-                        duration: 1.0,
-                        ease: "power2.out",
-                        clearProps: "all"
-                    }, "-=0.6")
-                    .from(".arch-topic-item", {
-                        x: 25,
-                        opacity: 0,
-                        stagger: 0.12,
-                        duration: 0.7,
-                        ease: "power2.out",
-                        clearProps: "all"
-                    }, "-=0.5");
             }
 
             // Botão "Explorar": navega suavemente para a Seção 02 (Arquitetura)
@@ -817,30 +822,34 @@ import TechSpecsSection from '../components/TechSpecsSection.astro';
             // ======================================================================
             const cinematicSection = document.getElementById('cinematicGlowSection');
             if (cinematicSection) {
-                const cinematicTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: cinematicSection,
-                        start: "top 85%",
-                        once: true
+                const header = cinematicSection.querySelector('.cinematic-header-reveal');
+                const cards = cinematicSection.querySelectorAll('.cinematic-glow-card-wrap');
+
+                ScrollTrigger.create({
+                    trigger: cinematicSection,
+                    start: "top 88%",
+                    once: true,
+                    onEnter: () => {
+                        if (header) {
+                            gsap.fromTo(header,
+                                { y: 30, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", clearProps: "all" }
+                            );
+                        }
+                        if (cards && cards.length > 0) {
+                            gsap.fromTo(cards,
+                                { y: 35, opacity: 0 },
+                                { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: "power2.out", clearProps: "all" },
+                                "-=0.5"
+                            );
+                        }
+                    },
+                    onRefresh: (self) => {
+                        if (self.progress > 0) {
+                            gsap.set([header, ...cards], { clearProps: "all" });
+                        }
                     }
                 });
-
-                cinematicTl
-                    .from(".cinematic-header-reveal", {
-                        y: 35,
-                        opacity: 0,
-                        duration: 0.9,
-                        ease: "power2.out",
-                        clearProps: "all"
-                    })
-                    .from(".cinematic-glow-card-wrap", {
-                        y: 35,
-                        opacity: 0,
-                        duration: 0.9,
-                        stagger: 0.14,
-                        ease: "power2.out",
-                        clearProps: "all"
-                    }, "-=0.6");
             }
 
             // Redimensionamento
