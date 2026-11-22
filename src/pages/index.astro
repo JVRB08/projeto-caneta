@@ -23,12 +23,16 @@ import WarpText from '../components/WarpText.astro';
             <!-- Fundo Visual 100% Tela: Vídeo Nativo de Alta Fidelidade (Modelo video2.mp4) + Fallback Canvas -->
             <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0"
                 id="visualContainer">
+                <!-- Imagem Instantânea do Primeiro Frame (Carregamento Imediato no First Paint) -->
+                <img id="heroInstantPoster" src="/assets/video_frames/frame_0001.jpg" alt="Caneta ARTOOLS"
+                    fetchpriority="high" decoding="sync" loading="eager" class="hero-poster" />
+
                 <!-- Primário: Canvas Sequence (Padrão Apple - 60/120fps fluido) -->
                 <canvas id="heroCanvas" class="hero-canvas" aria-label="Caneta ARTOOLS animada no canvas"></canvas>
 
                 <!-- Motor Primário: Vídeo Nativo MP4 em Tela Cheia no Fundo do Hero -->
                 <video id="heroVideo" class="hero-video" tabindex="-1" muted playsinline webkit-playsinline
-                    preload="auto" src="/assets/videos/video2.mp4" aria-label="Vídeo coreografado da caneta ARTOOLS">
+                    preload="auto" poster="/assets/video_frames/frame_0001.jpg" src="/assets/videos/video2.mp4" aria-label="Vídeo coreografado da caneta ARTOOLS">
                     <source src="/assets/videos/video2.mp4" type="video/mp4">
                     <source src="/assets/raw_files/video2.mp4" type="video/mp4">
                     <source src="/video2.mp4" type="video/mp4">
@@ -423,6 +427,10 @@ import WarpText from '../components/WarpText.astro';
 
                 this.video.addEventListener('seeked', () => {
                     this.isSeeking = false;
+                    const poster = document.getElementById('heroInstantPoster');
+                    if (poster && poster.style.opacity !== '0') {
+                        poster.style.opacity = '0';
+                    }
                     if (this.pendingTime !== null) {
                         const next = this.pendingTime;
                         this.pendingTime = null;
@@ -595,12 +603,11 @@ import WarpText from '../components/WarpText.astro';
         /* ==========================================================================
            ORQUESTRADOR GERAL
            ========================================================================== */
-        const initHeroPage = () => {
-            const heroTrack = document.getElementById('heroTrack');
-            if (!heroTrack) return;
+        document.addEventListener('DOMContentLoaded', () => {
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             // Elementos DOM
+            const heroTrack = document.getElementById('heroTrack');
             const heroCanvas = document.getElementById('heroCanvas');
             const heroVideo = document.getElementById('heroVideo');
             const heroLeftContent = document.getElementById('heroLeftContent');
@@ -676,7 +683,9 @@ import WarpText from '../components/WarpText.astro';
 
             function switchEngine(mode) {
                 activeEngine = mode;
+                const poster = document.getElementById('heroInstantPoster');
                 if (mode === 'canvas') {
+                    if (poster) poster.style.display = 'none';
                     heroCanvas.style.display = 'block';
                     heroVideo.style.display = 'none';
                     if (btnEngineCanvas) btnEngineCanvas.classList.add('active');
@@ -727,6 +736,11 @@ import WarpText from '../components/WarpText.astro';
                     videoScrubber.setProgress(p);
                 } else {
                     canvasScrubber.setNormalizedProgress(p);
+                }
+
+                const poster = document.getElementById('heroInstantPoster');
+                if (poster && p > 0.005 && poster.style.opacity !== '0') {
+                    poster.style.opacity = '0';
                 }
 
                 if (globalScrubFill) {
@@ -879,13 +893,6 @@ import WarpText from '../components/WarpText.astro';
                 canvasScrubber.resize();
                 ScrollTrigger.refresh();
             });
-        };
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initHeroPage);
-        } else {
-            initHeroPage();
-        }
-        document.addEventListener('astro:page-load', initHeroPage);
+        });
     </script>
 </Layout>
