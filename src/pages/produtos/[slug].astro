@@ -212,13 +212,14 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
           </div>
 
           <Button
+            id="btnAviseMe"
             rounded="rounded-none"
             variant="primary"
             size="lg"
             class="w-full text-center"
             icon="solar:bell-bold"
             iconPosition="left"
-            onclick={`openNotifyModal('${pen.name}')`}
+            onclick={`openNotifyModal('${pen.name}', '${pen.slug}')`}
           >
             Avise-me quando chegar
           </Button>
@@ -448,8 +449,47 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
       });
     });
 
+    // Helper de medição para Google Tag Manager / Google Analytics (GA4)
+    let currentNotifyProduct = { name: "", slug: "" };
+
+    function getSelectedCaliber() {
+      const activeBtn = document.querySelector(".caliber-btn.bg-stone-900");
+      return activeBtn ? activeBtn.textContent.trim() : "";
+    }
+
+    function trackAviseMeEvent(eventName, productName, productSlug) {
+      const slug =
+        productSlug ||
+        window.location.pathname.split("/").filter(Boolean).pop() ||
+        "";
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        produto_nome: productName,
+        produto_slug: slug,
+        calibre_selecionado: getSelectedCaliber(),
+        page_path: window.location.pathname,
+      });
+    }
+
     // Funções do Modal de Aviso
-    function openNotifyModal(productName) {
+    function openNotifyModal(productName, productSlug) {
+      currentNotifyProduct = {
+        name: productName,
+        slug:
+          productSlug ||
+          window.location.pathname.split("/").filter(Boolean).pop() ||
+          "",
+      };
+
+      // Dispara medição do clique no botão "Avise-me quando chegar"
+      trackAviseMeEvent(
+        "clique_avise_me",
+        currentNotifyProduct.name,
+        currentNotifyProduct.slug
+      );
+
       const modal = document.getElementById("notifyModalBackdrop");
       const box = document.getElementById("notifyModalBox");
       const prodEl = document.getElementById("notifyProductName");
@@ -522,6 +562,14 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
 
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
+        // Dispara medição da confirmação de cadastro no "Avise-me" (sem dados pessoais/PII)
+        trackAviseMeEvent(
+          "cadastro_avise_me",
+          currentNotifyProduct.name ||
+            document.getElementById("notifyProductName")?.textContent?.trim() ||
+            "",
+          currentNotifyProduct.slug
+        );
         if (form && success) {
           form.classList.add("hidden");
           success.classList.remove("hidden");
