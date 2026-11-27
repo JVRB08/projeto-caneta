@@ -208,8 +208,10 @@ const pens: PenProduct[] = [
 ---
 
 <Layout
-  title="Catálogo de Produtos — ARTOOLS PRO"
-  description="Conheça a linha completa de instrumentos de calibração micrométrica ARTOOLS PRO."
+  title="Coleção Completa ArtTools — Instrumentos de Escrita e Precisão"
+  description="Explore a coleção completa da ArtTools: edições em titânio, aço escovado, ouro 24K e calibres de 0.05 mm a 0.5 mm projetados com engenharia de precisão."
+  canonicalURL={Astro.url}
+  image="/assets/products/pen_oxford_emerald.jpg"
 >
   <main class="min-h-screen pt-28 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto relative z-10">
     <!-- Navegação / Voltar -->
@@ -251,7 +253,7 @@ const pens: PenProduct[] = [
         <article class="bg-white border border-stone-200/90 hover:border-stone-400 transition-all duration-300 shadow-xs hover:shadow-xl flex flex-col justify-between overflow-hidden group relative rounded-none">
           <!-- Topo Visual: Foto Real de Estúdio de Cada Caneta (100% da Área Superior) -->
           <a
-            href="/produto"
+            href={`/produto?id=${pen.id}`}
             class="relative w-full h-64 sm:h-72 overflow-hidden block cursor-pointer bg-stone-100"
           >
             <!-- Imagem de Produto Autêntica e Exclusiva -->
@@ -296,7 +298,7 @@ const pens: PenProduct[] = [
 
               <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900 tracking-tight leading-snug mb-2">
                 <a
-                  href="/produto"
+                  href={`/produto?id=${pen.id}`}
                   class="hover:text-stone-600 transition-colors"
                 >
                   {pen.name}
@@ -323,7 +325,7 @@ const pens: PenProduct[] = [
             <!-- Botão de Ação "Avise-me" Direcionando para a 3ª Página (Detalhes do Produto) -->
             <div class="pt-2">
               <Button
-                href="/produto"
+                href={`/produto?id=${pen.id}`}
                 rounded="rounded-none"
                 variant="primary"
                 size="md"

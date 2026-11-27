@@ -1,26 +1,35 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
 ---
 
 <Layout
-  title="ARTOOLS Pigmentum 0.1 — Detalhes do Produto"
-  description="Especificações técnicas detalhadas da ARTOOLS Pigmentum 0.1: Usinagem suíça de 5-eixos, microesfera em carbeto de tungstênio 9.5 Mohs e fluxo capilar contínuo."
+  title="ArtTools Pigmentum 0.1 — Detalhes Técnicos e Avise-me de Estoque"
+  description="Descubra a ArtTools Pigmentum 0.1 em alumínio aeroespacial e carbeto de tungstênio 9.5 Mohs. Lote atual esgotado: cadastre-se no 'Avise-me' para ser notificado na reposição."
+  canonicalURL={Astro.url}
+  image="/assets/images/pens/pen_studio_white_2.jpg"
 >
   <main class="min-h-screen pt-28 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto relative z-10">
-
     <!-- Navegação / Breadcrumbs Minimalista -->
-    <nav class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-stone-400 mb-8 text-left" aria-label="Navegação">
-      <a href="/" class="hover:text-stone-900 transition-colors">Início</a>
+    <nav
+      class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-stone-400 mb-8 text-left"
+      aria-label="Navegação"
+    >
+      <a href="/" class="hover:text-stone-900 transition-colors">
+        Início
+      </a>
       <span class="text-stone-300">/</span>
-      <a href="/pagina2" class="hover:text-stone-900 transition-colors">Catálogo</a>
+      <a href="/pagina2" class="hover:text-stone-900 transition-colors">
+        Catálogo
+      </a>
       <span class="text-stone-300">/</span>
-      <span class="text-stone-900 font-medium">ARTOOLS Pigmentum 0.1</span>
+      <span id="productBreadcrumbName" class="text-stone-900 font-medium">
+        ARTOOLS Pigmentum 0.1
+      </span>
     </nav>
 
     <!-- Estrutura Principal de Detalhes do Produto (Split Minimalista 2 Colunas) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-24">
-
       <!-- Coluna Esquerda: Galeria Visual Sem Bordas Arredondadas (100% Minimalista) -->
       <div class="lg:col-span-7 flex flex-col gap-4">
         <!-- Vitrine Principal -->
@@ -56,8 +65,14 @@ import Button from '../components/Button.astro';
             class="thumb-btn h-20 sm:h-24 border-2 border-stone-900 bg-stone-100 overflow-hidden relative cursor-pointer rounded-none transition-all"
             onclick="switchImage('/assets/images/pens/pen_studio_white.jpg', this)"
           >
-            <img src="/assets/images/pens/pen_studio_white.jpg" alt="Visão Studio White" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">01 • Studio</span>
+            <img
+              src="/assets/images/pens/pen_studio_white.jpg"
+              alt="Visão Studio White"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">
+              01 • Studio
+            </span>
           </button>
 
           <button
@@ -65,8 +80,14 @@ import Button from '../components/Button.astro';
             class="thumb-btn h-20 sm:h-24 border border-stone-200 bg-stone-100 overflow-hidden relative cursor-pointer hover:border-stone-400 rounded-none transition-all"
             onclick="switchImage('/assets/images/pen_architecture_uncapped.jpg', this)"
           >
-            <img src="/assets/images/pen_architecture_uncapped.jpg" alt="Visão destampada" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">02 • Ponta</span>
+            <img
+              src="/assets/images/pen_architecture_uncapped.jpg"
+              alt="Visão destampada"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">
+              02 • Ponta
+            </span>
           </button>
 
           <button
@@ -74,8 +95,14 @@ import Button from '../components/Button.astro';
             class="thumb-btn h-20 sm:h-24 border border-stone-200 bg-stone-100 overflow-hidden relative cursor-pointer hover:border-stone-400 rounded-none transition-all"
             onclick="switchImage('/assets/images/pens/pen_raw_titanium.jpg', this)"
           >
-            <img src="/assets/images/pens/pen_raw_titanium.jpg" alt="Visão Titânio Raw" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">03 • Titânio</span>
+            <img
+              src="/assets/images/pens/pen_raw_titanium.jpg"
+              alt="Visão Titânio Raw"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">
+              03 • Titânio
+            </span>
           </button>
 
           <button
@@ -83,8 +110,14 @@ import Button from '../components/Button.astro';
             class="thumb-btn h-20 sm:h-24 border border-stone-200 bg-stone-100 overflow-hidden relative cursor-pointer hover:border-stone-400 rounded-none transition-all"
             onclick="switchImage('/assets/images/pens/pen_stealth_black.jpg', this)"
           >
-            <img src="/assets/images/pens/pen_stealth_black.jpg" alt="Visão Stealth DLC" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">04 • Stealth</span>
+            <img
+              src="/assets/images/pens/pen_stealth_black.jpg"
+              alt="Visão Stealth DLC"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute bottom-1 left-1 text-[8px] sm:text-[9px] bg-stone-900 text-white px-1 font-mono uppercase">
+              04 • Stealth
+            </span>
           </button>
         </div>
       </div>
@@ -100,13 +133,18 @@ import Button from '../components/Button.astro';
           </div>
 
           <!-- Título Oficial -->
-          <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 leading-[0.98] mb-4">
+          <h1
+            id="productTitle"
+            class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 leading-[0.98] mb-4"
+          >
             ARTOOLS Pigmentum 0.1
           </h1>
 
           <!-- Preço & Lote -->
           <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-stone-200">
-            <span class="font-display text-2xl sm:text-3xl font-bold text-stone-900">R$ 389,00</span>
+            <span class="font-display text-2xl sm:text-3xl font-bold text-stone-900">
+              R$ 389,00
+            </span>
             <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest bg-stone-100 px-2 py-0.5 rounded-none">
               Lote 01 Esgotado
             </span>
@@ -114,9 +152,11 @@ import Button from '../components/Button.astro';
 
           <!-- Descrição Minimalista -->
           <p class="text-stone-600 text-xs sm:text-sm font-light leading-relaxed mb-8">
-            Usinada a partir de alumínio aeroespacial com tolerância micrométrica de <strong>±0.002 mm</strong>.
-            A microesfera em carbeto de tungstênio (dureza 9.5 Mohs) opera sob pressão neutra de contato, proporcionando
-            fluxo capilar constante de tinta nano-pigmentada indelével.
+            Usinada a partir de alumínio aeroespacial com tolerância
+            micrométrica de <strong>±0.002 mm</strong>. A microesfera em carbeto
+            de tungstênio (dureza 9.5 Mohs) opera sob pressão neutra de contato,
+            proporcionando fluxo capilar constante de tinta nano-pigmentada
+            indelével.
           </p>
 
           <!-- Seletor de Calibre Minimalista (Quadrado) -->
@@ -125,13 +165,22 @@ import Button from '../components/Button.astro';
               Calibre da Microesfera
             </label>
             <div class="grid grid-cols-3 gap-2 font-mono text-xs">
-              <button type="button" class="caliber-btn py-2.5 border-2 border-stone-900 bg-stone-900 text-white font-medium text-center rounded-none cursor-pointer">
+              <button
+                type="button"
+                class="caliber-btn py-2.5 border-2 border-stone-900 bg-stone-900 text-white font-medium text-center rounded-none cursor-pointer"
+              >
                 0.1 mm
               </button>
-              <button type="button" class="caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer">
+              <button
+                type="button"
+                class="caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer"
+              >
                 0.3 mm
               </button>
-              <button type="button" class="caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer">
+              <button
+                type="button"
+                class="caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer"
+              >
                 0.05 mm
               </button>
             </div>
@@ -140,20 +189,36 @@ import Button from '../components/Button.astro';
           <!-- Especificações Técnicas em Linhas Finas Minimalistas (Sem caixas pesadas) -->
           <div class="border-t border-stone-200 font-mono text-xs mb-8">
             <div class="py-3 border-b border-stone-100 flex items-center justify-between">
-              <span class="text-stone-400 text-[11px] uppercase tracking-wider">Escala de Dureza Mineral</span>
-              <span class="font-semibold text-stone-900">9.5 Mohs (Carbeto Puro)</span>
+              <span class="text-stone-400 text-[11px] uppercase tracking-wider">
+                Escala de Dureza Mineral
+              </span>
+              <span class="font-semibold text-stone-900">
+                9.5 Mohs (Carbeto Puro)
+              </span>
             </div>
             <div class="py-3 border-b border-stone-100 flex items-center justify-between">
-              <span class="text-stone-400 text-[11px] uppercase tracking-wider">Tolerância Dimensional</span>
-              <span class="font-semibold text-stone-900">±0.002 mm (Calibração Suíça)</span>
+              <span class="text-stone-400 text-[11px] uppercase tracking-wider">
+                Tolerância Dimensional
+              </span>
+              <span class="font-semibold text-stone-900">
+                ±0.002 mm (Calibração Suíça)
+              </span>
             </div>
             <div class="py-3 border-b border-stone-100 flex items-center justify-between">
-              <span class="text-stone-400 text-[11px] uppercase tracking-wider">Tempo de Fixação Ótica</span>
-              <span class="font-semibold text-stone-900">0.8 segundos (Anti-Borrão)</span>
+              <span class="text-stone-400 text-[11px] uppercase tracking-wider">
+                Tempo de Fixação Ótica
+              </span>
+              <span class="font-semibold text-stone-900">
+                0.8 segundos (Anti-Borrão)
+              </span>
             </div>
             <div class="py-3 border-b border-stone-100 flex items-center justify-between">
-              <span class="text-stone-400 text-[11px] uppercase tracking-wider">Autonomia Linear</span>
-              <span class="font-semibold text-stone-900">1.200 Metros de Traço Contínuo</span>
+              <span class="text-stone-400 text-[11px] uppercase tracking-wider">
+                Autonomia Linear
+              </span>
+              <span class="font-semibold text-stone-900">
+                1.200 Metros de Traço Contínuo
+              </span>
             </div>
           </div>
         </div>
@@ -162,7 +227,10 @@ import Button from '../components/Button.astro';
         <div class="pt-4 border-t border-stone-200">
           <div class="mb-3 flex items-center justify-between font-mono text-[11px] text-stone-500">
             <span class="flex items-center gap-1.5">
-              <iconify-icon icon="solar:shield-check-bold" class="text-emerald-500 text-sm"></iconify-icon>
+              <iconify-icon
+                icon="solar:shield-check-bold"
+                class="text-emerald-500 text-sm"
+              ></iconify-icon>
               Garantia Vitalícia de Calibragem
             </span>
             <span>Série 2026</span>
@@ -175,7 +243,7 @@ import Button from '../components/Button.astro';
             class="w-full text-center"
             icon="solar:bell-bold"
             iconPosition="left"
-            onclick="openNotifyModal('ARTOOLS Pigmentum 0.1')"
+            onclick="openNotifyModal(window.__currentProductName || 'ARTOOLS Pigmentum 0.1')"
           >
             Avise-me quando chegar
           </Button>
@@ -185,13 +253,14 @@ import Button from '../components/Button.astro';
           </p>
         </div>
       </div>
-
     </div>
 
     <!-- Seção Minimalista: O Que Acompanha (Sem bordas arredondadas) -->
     <section class="border-t border-stone-200 pt-16 text-left">
       <div class="max-w-3xl mb-8">
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-400 block mb-1">CONTEÚDO DA CAIXA</span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-400 block mb-1">
+          CONTEÚDO DA CAIXA
+        </span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
           Padrão de entrega de instrumento de precisão.
         </h2>
@@ -199,31 +268,48 @@ import Button from '../components/Button.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
         <div class="p-6 bg-white border border-stone-200 rounded-none">
-          <iconify-icon icon="solar:pen-bold" class="text-xl text-stone-900 mb-3 block"></iconify-icon>
-          <h3 class="font-display text-base font-bold text-stone-900 mb-1">Caneta Numerada a Laser</h3>
+          <iconify-icon
+            icon="solar:pen-bold"
+            class="text-xl text-stone-900 mb-3 block"
+          ></iconify-icon>
+          <h3 class="font-display text-base font-bold text-stone-900 mb-1">
+            Caneta Numerada a Laser
+          </h3>
           <p class="text-stone-500 font-light leading-relaxed text-[11px]">
-            Corpo monobloco usinado em alumínio anodizado com identificador de série gravado na lateral.
+            Corpo monobloco usinado em alumínio anodizado com identificador de
+            série gravado na lateral.
           </p>
         </div>
 
         <div class="p-6 bg-white border border-stone-200 rounded-none">
-          <iconify-icon icon="solar:box-minimalistic-bold" class="text-xl text-stone-900 mb-3 block"></iconify-icon>
-          <h3 class="font-display text-base font-bold text-stone-900 mb-1">Estojo Magnético Monobloco</h3>
+          <iconify-icon
+            icon="solar:box-minimalistic-bold"
+            class="text-xl text-stone-900 mb-3 block"
+          ></iconify-icon>
+          <h3 class="font-display text-base font-bold text-stone-900 mb-1">
+            Estojo Magnético Monobloco
+          </h3>
           <p class="text-stone-500 font-light leading-relaxed text-[11px]">
-            Estojo metálico com berço de apoio aveludado e câmara de vedação hermética isométrica.
+            Estojo metálico com berço de apoio aveludado e câmara de vedação
+            hermética isométrica.
           </p>
         </div>
 
         <div class="p-6 bg-white border border-stone-200 rounded-none">
-          <iconify-icon icon="solar:document-bold" class="text-xl text-stone-900 mb-3 block"></iconify-icon>
-          <h3 class="font-display text-base font-bold text-stone-900 mb-1">Certificado de Aferição</h3>
+          <iconify-icon
+            icon="solar:document-bold"
+            class="text-xl text-stone-900 mb-3 block"
+          ></iconify-icon>
+          <h3 class="font-display text-base font-bold text-stone-900 mb-1">
+            Certificado de Aferição
+          </h3>
           <p class="text-stone-500 font-light leading-relaxed text-[11px]">
-            Cartão com laudo óptico micrométrico de tolerância do lote e termo de garantia vitalícia.
+            Cartão com laudo óptico micrométrico de tolerância do lote e termo
+            de garantia vitalícia.
           </p>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Modal Interativo Minimalista e Quadrado (Sem bordas arredondadas) -->
@@ -248,11 +334,17 @@ import Button from '../components/Button.astro';
           class="text-stone-400 hover:text-stone-900 transition-colors p-1 cursor-pointer rounded-none"
           aria-label="Fechar janela"
         >
-          <iconify-icon icon="solar:close-circle-linear" class="text-xl"></iconify-icon>
+          <iconify-icon
+            icon="solar:close-circle-linear"
+            class="text-xl"
+          ></iconify-icon>
         </button>
       </div>
 
-      <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900 mb-1" id="notifyModalTitle">
+      <h3
+        class="font-display text-xl sm:text-2xl font-bold text-stone-900 mb-1"
+        id="notifyModalTitle"
+      >
         Avise-me quando disponível
       </h3>
       <p class="font-mono text-xs text-stone-500 mb-4" id="notifyProductName">
@@ -262,7 +354,10 @@ import Button from '../components/Button.astro';
       <form id="notifyForm" class="space-y-3.5">
         <!-- 1. Nome -->
         <div>
-          <label for="notifyName" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyName"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             Nome Completo
           </label>
           <input
@@ -276,7 +371,10 @@ import Button from '../components/Button.astro';
 
         <!-- 2. Telefone -->
         <div>
-          <label for="notifyPhone" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyPhone"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             Telefone / WhatsApp
           </label>
           <input
@@ -290,7 +388,10 @@ import Button from '../components/Button.astro';
 
         <!-- 3. E-mail -->
         <div>
-          <label for="notifyEmail" class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1">
+          <label
+            for="notifyEmail"
+            class="block font-mono text-[11px] uppercase tracking-wider text-stone-600 mb-1"
+          >
             E-mail Profissional
           </label>
           <input
@@ -303,7 +404,8 @@ import Button from '../components/Button.astro';
         </div>
 
         <p class="text-[10px] text-stone-500 leading-relaxed font-light pt-1">
-          Seus dados serão utilizados exclusivamente para notificação de liberação deste lote.
+          Seus dados serão utilizados exclusivamente para notificação de
+          liberação deste lote.
         </p>
 
         <div class="flex items-center justify-end gap-3 pt-2">
@@ -331,7 +433,10 @@ import Button from '../components/Button.astro';
       </form>
 
       <!-- Mensagem de Sucesso Instantânea -->
-      <div id="notifySuccessMsg" class="hidden mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono rounded-none">
+      <div
+        id="notifySuccessMsg"
+        class="hidden mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono rounded-none"
+      >
         ✓ Registrado com sucesso! Você será notificado em primeira mão.
       </div>
     </div>
@@ -339,84 +444,223 @@ import Button from '../components/Button.astro';
 
   <!-- Scripts Interativos da Página de Detalhes -->
   <script is:inline>
+    // Dados de Nome e Galeria (4 Fotos) de Cada Caneta do Catálogo
+    const PEN_CATALOG = {
+      "pen-01": {
+        name: "ARTOOLS Studio White 0.1",
+        images: [
+          "/assets/images/pens/pen_studio_white.jpg",
+          "/assets/images/pens/pen_studio_white_2.jpg",
+          "/assets/images/pens/pen_studio_white_3.jpg",
+          "/assets/images/pens/pen_studio_white_4.jpg",
+        ],
+      },
+      "pen-02": {
+        name: "ARTOOLS Phantom DLC 0.2",
+        images: [
+          "/assets/images/pens/pen_stealth_black.jpg",
+          "/assets/images/pens/pen_stealth_black_2.jpg",
+          "/assets/images/pens/pen_stealth_black_3.jpg",
+          "/assets/images/pens/pen_stealth_black_4.jpg",
+        ],
+      },
+      "pen-03": {
+        name: "ARTOOLS Abyss Cobalt 0.15",
+        images: [
+          "/assets/images/pens/pen_cobalt_blue.jpg",
+          "/assets/images/pens/pen_cobalt_blue_2.jpg",
+          "/assets/images/pens/pen_cobalt_blue_3.jpg",
+          "/assets/images/pens/pen_cobalt_blue_4.jpg",
+        ],
+      },
+      "pen-04": {
+        name: "ARTOOLS Raw Titanium 0.1",
+        images: [
+          "/assets/images/pens/pen_raw_titanium.jpg",
+          "/assets/images/pens/pen_raw_titanium_2.jpg",
+          "/assets/images/pens/pen_raw_titanium_3.jpg",
+          "/assets/images/pens/pen_raw_titanium_4.jpg",
+        ],
+      },
+      "pen-05": {
+        name: "ARTOOLS Kinetic Crimson 0.3",
+        images: [
+          "/assets/images/pens/pen_crimson_red.jpg",
+          "/assets/images/pens/pen_crimson_red_2.jpg",
+          "/assets/images/pens/pen_crimson_red_3.jpg",
+          "/assets/images/pens/pen_crimson_red_4.jpg",
+        ],
+      },
+      "pen-06": {
+        name: "ARTOOLS Heritage Emerald 0.5",
+        images: [
+          "/assets/images/pens/pen_oxford_emerald.jpg",
+          "/assets/images/pens/pen_oxford_emerald_2.jpg",
+          "/assets/images/pens/pen_oxford_emerald_3.jpg",
+          "/assets/images/pens/pen_oxford_emerald_4.jpg",
+        ],
+      },
+      "pen-07": {
+        name: "ARTOOLS Chrono Bronze 0.25",
+        images: [
+          "/assets/images/pens/pen_chrono_bronze.jpg",
+          "/assets/images/pens/pen_chrono_bronze_2.jpg",
+          "/assets/images/pens/pen_chrono_bronze_3.jpg",
+          "/assets/images/pens/pen_chrono_bronze_4.jpg",
+        ],
+      },
+      "pen-08": {
+        name: "ARTOOLS Sovereign Gold 0.1",
+        images: [
+          "/assets/images/pens/pen_sovereign_gold.jpg",
+          "/assets/images/pens/pen_sovereign_gold_2.jpg",
+          "/assets/images/pens/pen_sovereign_gold_3.jpg",
+          "/assets/images/pens/pen_sovereign_gold_4.jpg",
+        ],
+      },
+      "pen-09": {
+        name: "ARTOOLS Nebula Violet 0.05",
+        images: [
+          "/assets/images/pens/pen_nebula_violet.jpg",
+          "/assets/images/pens/pen_nebula_violet_2.jpg",
+          "/assets/images/pens/pen_nebula_violet_3.jpg",
+          "/assets/images/pens/pen_nebula_violet_4.jpg",
+        ],
+      },
+    };
+
+    function applySelectedPen() {
+      const penId = new URLSearchParams(window.location.search).get("id");
+      const pen = penId ? PEN_CATALOG[penId] : null;
+      if (!pen) {
+        window.__currentProductName = "ARTOOLS Pigmentum 0.1";
+        return;
+      }
+
+      window.__currentProductName = pen.name;
+
+      const breadcrumbEl = document.getElementById("productBreadcrumbName");
+      const titleEl = document.getElementById("productTitle");
+      const notifyProdEl = document.getElementById("notifyProductName");
+      const mainImg = document.getElementById("mainProductImage");
+      const thumbBtns = document.querySelectorAll(".thumb-btn");
+
+      if (breadcrumbEl) breadcrumbEl.textContent = pen.name;
+      if (titleEl) titleEl.textContent = pen.name;
+      if (notifyProdEl) notifyProdEl.textContent = pen.name;
+      document.title = `${pen.name} — Detalhes Técnicos e Avise-me de Estoque`;
+
+      // Atualiza dinamicamente as meta tags og:image e twitter:image para a foto de detalhe da caneta específica
+      const detailImgUrl = new URL(
+        pen.images[1] || pen.images[0],
+        window.location.origin,
+      ).href;
+      const ogImgMeta = document.querySelector('meta[property="og:image"]');
+      const twImgMeta = document.querySelector('meta[name="twitter:image"]');
+      if (ogImgMeta) ogImgMeta.setAttribute("content", detailImgUrl);
+      if (twImgMeta) twImgMeta.setAttribute("content", detailImgUrl);
+
+      if (mainImg) {
+        mainImg.src = pen.images[0];
+        mainImg.alt = `${pen.name} Fotografia de Produto`;
+      }
+
+      thumbBtns.forEach((btn, idx) => {
+        const imgSrc = pen.images[idx];
+        if (!imgSrc) return;
+        const img = btn.querySelector("img");
+        if (img) {
+          img.src = imgSrc;
+          img.alt = `${pen.name} — Foto ${idx + 1}`;
+        }
+        btn.setAttribute("onclick", `switchImage('${imgSrc}', this)`);
+      });
+    }
+
+    // Aplica imediatamente ao carregar o DOM
+    applySelectedPen();
+
     // Troca de Imagem da Galeria
     function switchImage(src, btn) {
-      const mainImg = document.getElementById('mainProductImage');
+      const mainImg = document.getElementById("mainProductImage");
       if (mainImg) {
         mainImg.src = src;
       }
-      document.querySelectorAll('.thumb-btn').forEach(b => {
-        b.classList.remove('border-2', 'border-stone-900');
-        b.classList.add('border', 'border-stone-200');
+      document.querySelectorAll(".thumb-btn").forEach((b) => {
+        b.classList.remove("border-2", "border-stone-900");
+        b.classList.add("border", "border-stone-200");
       });
       if (btn) {
-        btn.classList.remove('border', 'border-stone-200');
-        btn.classList.add('border-2', 'border-stone-900');
+        btn.classList.remove("border", "border-stone-200");
+        btn.classList.add("border-2", "border-stone-900");
       }
     }
     window.switchImage = switchImage;
 
     // Seletor de Calibre Minimalista
-    document.querySelectorAll('.caliber-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.caliber-btn').forEach(b => {
-          b.className = 'caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer';
+    document.querySelectorAll(".caliber-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".caliber-btn").forEach((b) => {
+          b.className =
+            "caliber-btn py-2.5 border border-stone-300 bg-white text-stone-700 hover:border-stone-900 text-center transition-colors rounded-none cursor-pointer";
         });
-        btn.className = 'caliber-btn py-2.5 border-2 border-stone-900 bg-stone-900 text-white font-medium text-center rounded-none cursor-pointer';
+        btn.className =
+          "caliber-btn py-2.5 border-2 border-stone-900 bg-stone-900 text-white font-medium text-center rounded-none cursor-pointer";
       });
     });
 
     // Funções do Modal de Aviso
     function openNotifyModal(productName) {
-      const modal = document.getElementById('notifyModalBackdrop');
-      const box = document.getElementById('notifyModalBox');
-      const prodEl = document.getElementById('notifyProductName');
-      const form = document.getElementById('notifyForm');
-      const success = document.getElementById('notifySuccessMsg');
-      const nameInput = document.getElementById('notifyName');
-      const phoneInput = document.getElementById('notifyPhone');
-      const emailInput = document.getElementById('notifyEmail');
+      const modal = document.getElementById("notifyModalBackdrop");
+      const box = document.getElementById("notifyModalBox");
+      const prodEl = document.getElementById("notifyProductName");
+      const form = document.getElementById("notifyForm");
+      const success = document.getElementById("notifySuccessMsg");
+      const nameInput = document.getElementById("notifyName");
+      const phoneInput = document.getElementById("notifyPhone");
+      const emailInput = document.getElementById("notifyEmail");
 
       if (!modal || !box) return;
 
       if (prodEl) prodEl.textContent = productName;
-      if (form) form.classList.remove('hidden');
-      if (success) success.classList.add('hidden');
-      if (nameInput) nameInput.value = '';
-      if (phoneInput) phoneInput.value = '';
-      if (emailInput) emailInput.value = '';
+      if (form) form.classList.remove("hidden");
+      if (success) success.classList.add("hidden");
+      if (nameInput) nameInput.value = "";
+      if (phoneInput) phoneInput.value = "";
+      if (emailInput) emailInput.value = "";
 
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      box.classList.remove('translate-y-4');
-      box.classList.add('translate-y-0');
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      box.classList.remove("translate-y-4");
+      box.classList.add("translate-y-0");
 
       setTimeout(() => nameInput?.focus(), 150);
     }
     window.openNotifyModal = openNotifyModal;
 
     function closeNotifyModal() {
-      const modal = document.getElementById('notifyModalBackdrop');
-      const box = document.getElementById('notifyModalBox');
+      const modal = document.getElementById("notifyModalBackdrop");
+      const box = document.getElementById("notifyModalBox");
       if (!modal || !box) return;
 
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      box.classList.add('translate-y-4');
-      box.classList.remove('translate-y-0');
+      modal.classList.add("opacity-0", "pointer-events-none");
+      box.classList.add("translate-y-4");
+      box.classList.remove("translate-y-0");
     }
     window.closeNotifyModal = closeNotifyModal;
 
     const initProduto = () => {
-      const modal = document.getElementById('notifyModalBackdrop');
+      applySelectedPen();
+      const modal = document.getElementById("notifyModalBackdrop");
       if (!modal) return;
-      const closeBtn = document.getElementById('closeNotifyModalBtn');
-      const cancelBtn = document.getElementById('cancelNotifyBtn');
-      const form = document.getElementById('notifyForm');
-      const success = document.getElementById('notifySuccessMsg');
-      const phoneInput = document.getElementById('notifyPhone');
+      const closeBtn = document.getElementById("closeNotifyModalBtn");
+      const cancelBtn = document.getElementById("cancelNotifyBtn");
+      const form = document.getElementById("notifyForm");
+      const success = document.getElementById("notifySuccessMsg");
+      const phoneInput = document.getElementById("notifyPhone");
 
       // Máscara automática de telefone
-      phoneInput?.addEventListener('input', (e) => {
-        let val = e.target.value.replace(/\D/g, '');
+      phoneInput?.addEventListener("input", (e) => {
+        let val = e.target.value.replace(/\D/g, "");
         if (val.length > 11) val = val.substring(0, 11);
         if (val.length > 6) {
           e.target.value = `(${val.substring(0, 2)}) ${val.substring(2, 7)}-${val.substring(7)}`;
@@ -427,22 +671,22 @@ import Button from '../components/Button.astro';
         }
       });
 
-      closeBtn?.addEventListener('click', closeNotifyModal);
-      cancelBtn?.addEventListener('click', closeNotifyModal);
+      closeBtn?.addEventListener("click", closeNotifyModal);
+      cancelBtn?.addEventListener("click", closeNotifyModal);
 
-      modal?.addEventListener('click', (e) => {
+      modal?.addEventListener("click", (e) => {
         if (e.target === modal) closeNotifyModal();
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeNotifyModal();
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeNotifyModal();
       });
 
-      form?.addEventListener('submit', (e) => {
+      form?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (form && success) {
-          form.classList.add('hidden');
-          success.classList.remove('hidden');
+          form.classList.add("hidden");
+          success.classList.remove("hidden");
           setTimeout(() => {
             closeNotifyModal();
           }, 2000);
@@ -450,11 +694,11 @@ import Button from '../components/Button.astro';
       });
     };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initProduto);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initProduto);
     } else {
       initProduto();
     }
-    document.addEventListener('astro:page-load', initProduto);
+    document.addEventListener("astro:page-load", initProduto);
   </script>
 </Layout>

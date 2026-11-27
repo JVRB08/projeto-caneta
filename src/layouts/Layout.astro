@@ -1,150 +1,210 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
-  hideHeader?: boolean;
-  hideFooter?: boolean;
+    title?: string;
+    description?: string;
+    canonicalURL?: string | URL;
+    image?: string;
+    hideHeader?: boolean;
+    hideFooter?: boolean;
 }
 
 const {
-  title = "ARTOOLS Pigmentum — A caneta mais tecnológica do mundo",
-  description = "ARTOOLS Pigmentum 0.1: Precisão micrométrica, calibração suíça de cinco eixos, fluxo contínuo de tinta nano-pigmentada e renderização de produto ultra-fluida.",
-  image = "/assets/images/pen_architecture_dark.jpg",
-  hideHeader = false,
-  hideFooter = false
+    title = "ArtTools — A caneta mais tecnológica do mundo",
+    description = "ArtTools: Precisão micrométrica, engenharia de ponta e inovação contínua em instrumentos de escrita de alta performance.",
+    canonicalURL,
+    image = "/og-image.jpg",
+    hideHeader = false,
+    hideFooter = false,
 } = Astro.props;
+
+// Resolução dinâmica da canonical URL e imagem absoluta (Open Graph / Twitter)
+const siteUrl = Astro.site || Astro.url;
+const canonical = canonicalURL
+    ? typeof canonicalURL === "string"
+        ? canonicalURL.startsWith("http://") ||
+          canonicalURL.startsWith("https://")
+            ? canonicalURL
+            : new URL(canonicalURL, siteUrl).href
+        : canonicalURL.href
+    : new URL(Astro.url.pathname, siteUrl).href;
+
+const socialImageURL = new URL(image, siteUrl).href;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html class="scroll-smooth" lang="pt-BR">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#EAEAE5" />
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta name="theme-color" content="#EAEAE5" />
 
-    <!-- Favicon (SVG Monobloco) -->
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231C1917'%3E%3Cpath d='M12 2L2 22h20L12 2zm0 3.5l6.5 13H5.5L12 5.5z'/%3E%3C/svg%3E" />
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="/icone-novo-site.ico" />
+        <link rel="shortcut icon" href="/icone-novo-site.ico" />
 
-    <!-- Open Graph / Meta Compartilhamento -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+        <!-- Open Graph / Meta Compartilhamento -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={socialImageURL} />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonical} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImageURL} />
 
-    <!-- Preload Crítico: Primeiro Frame da Caneta para Renderização Instantânea -->
-    <link rel="preload" as="image" href="/assets/video_frames/frame_0001.jpg" fetchpriority="high" />
+        <!-- Preload Crítico: Primeiro Frame da Caneta para Renderização Instantânea -->
+        <link
+            rel="preload"
+            as="image"
+            href="/assets/video_frames/frame_0001.jpg"
+            fetchpriority="high"
+        />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-    <!-- Tailwind CSS (Aura Design System) -->
-    <script is:inline src="https://cdn.tailwindcss.com"></script>
+        <!-- Tailwind CSS (Aura Design System) -->
+        <script is:inline src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Iconify (Aura Design System) -->
-    <script is:inline src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <!-- Iconify (Aura Design System) -->
+        <script
+            is:inline
+            src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"
+        ></script>
 
-    <!-- Lenis Smooth Scroll -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-    <script is:inline src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+        <!-- Lenis Smooth Scroll -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/lenis@1.1.18/dist/lenis.css"
+        />
+        <script
+            is:inline
+            src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"
+        ></script>
 
-    <!-- GSAP & ScrollTrigger -->
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <!-- GSAP & ScrollTrigger -->
+        <script
+            is:inline
+            src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+        ></script>
+        <script
+            is:inline
+            src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+        ></script>
 
-    <script is:inline>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                        serif: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-                        editorial: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
-                    },
-                    colors: {
-                        stone: {
-                            50: '#fafaf9',
-                            100: '#f5f5f4',
-                            200: '#e7e5e4',
-                            300: '#d6d3d1',
-                            400: '#a8a29e',
-                            500: '#78716c',
-                            600: '#57534e',
-                            700: '#44403c',
-                            800: '#292524',
-                            900: '#1c1917',
+        <script is:inline>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ["Inter", "sans-serif"],
+                            mono: ["JetBrains Mono", "monospace"],
+                            display: ["Space Grotesk", "sans-serif"],
+                            serif: [
+                                "Playfair Display",
+                                "Cormorant Garamond",
+                                "Georgia",
+                                "serif",
+                            ],
+                            editorial: [
+                                "Cormorant Garamond",
+                                "Playfair Display",
+                                "Georgia",
+                                "serif",
+                            ],
                         },
-                        'surface-light': '#EAEAE5',
-                    },
-                    animation: {
-                        'spin-slow': 'spin 8s linear infinite',
-                        'shimmer': 'shimmer 2s linear infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
+                        colors: {
+                            stone: {
+                                50: "#fafaf9",
+                                100: "#f5f5f4",
+                                200: "#e7e5e4",
+                                300: "#d6d3d1",
+                                400: "#a8a29e",
+                                500: "#78716c",
+                                600: "#57534e",
+                                700: "#44403c",
+                                800: "#292524",
+                                900: "#1c1917",
+                            },
+                            "surface-light": "#EAEAE5",
                         },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
-                            '50%': { opacity: '0.8', transform: 'scale(1.06)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
+                        animation: {
+                            "spin-slow": "spin 8s linear infinite",
+                            shimmer: "shimmer 2s linear infinite",
+                            float: "float 6s ease-in-out infinite",
+                            "pulse-glow": "pulseGlow 3.5s ease-in-out infinite",
+                        },
+                        keyframes: {
+                            float: {
+                                "0%, 100%": { transform: "translateY(0px)" },
+                                "50%": { transform: "translateY(-12px)" },
+                            },
+                            pulseGlow: {
+                                "0%, 100%": {
+                                    opacity: "0.45",
+                                    transform: "scale(1)",
+                                },
+                                "50%": {
+                                    opacity: "0.8",
+                                    transform: "scale(1.06)",
+                                },
+                            },
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
 
-<body class="antialiased min-h-screen relative selection:bg-stone-800 selection:text-white">
-    <!-- Noise Texture Layer (Aura Design System) -->
-    <div class="noise" aria-hidden="true"></div>
+    <body class="antialiased min-h-screen relative selection:bg-stone-800 selection:text-white">
+        <!-- Noise Texture Layer (Aura Design System) -->
+        <div class="noise" aria-hidden="true"></div>
 
-    <!-- Architectural Grid Lines (Aura Design System) -->
-    <div class="max-w-[1440px] mx-auto pointer-events-none fixed inset-0 z-0 grid grid-cols-1 md:grid-cols-12 gap-0 h-full w-full opacity-35"
-        aria-hidden="true">
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-        <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
-    </div>
+        <!-- Architectural Grid Lines (Aura Design System) -->
+        <div
+            class="max-w-[1440px] mx-auto pointer-events-none fixed inset-0 z-0 grid grid-cols-1 md:grid-cols-12 gap-0 h-full w-full opacity-35"
+            aria-hidden="true"
+        >
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+            <div class="hidden md:block md:col-span-1 border-r border-stone-300 h-full"></div>
+        </div>
 
-    <!-- Cabeçalho Modular -->
-    {!hideHeader && <Header />}
+        <!-- Cabeçalho Modular -->
+        {!hideHeader && <Header />}
 
-    <!-- Conteúdo da Página -->
-    <slot />
+        <!-- Conteúdo da Página -->
+        <slot />
 
-    <!-- Rodapé Modular -->
-    {!hideFooter && <Footer />}
-</body>
+        <!-- Rodapé Modular -->
+        {!hideFooter && <Footer />}
+    </body>
 </html>
 
 <style is:global>
@@ -152,9 +212,9 @@ const {
        AURA DESIGN SYSTEM BASE & MOTION PRIMITIVES
        ========================================================================== */
     body {
-        font-family: 'Inter', sans-serif;
-        background-color: #EAEAE5;
-        color: #1C1917;
+        font-family: "Inter", sans-serif;
+        background-color: #eaeae5;
+        color: #1c1917;
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
     }
@@ -165,7 +225,7 @@ const {
     }
 
     .text-outline {
-        -webkit-text-stroke: 1.5px #1C1917;
+        -webkit-text-stroke: 1.5px #1c1917;
         color: transparent;
         transition: all 0.5s ease;
     }
@@ -176,7 +236,10 @@ const {
         transform: translateY(0);
         filter: blur(0px);
         will-change: transform, opacity, filter;
-        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease, filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        transition:
+            transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.9s ease,
+            filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* TEXT MASK REVEAL (AURA DS) */
@@ -192,7 +255,10 @@ const {
         opacity: 1;
         filter: blur(0px);
         will-change: transform, opacity, filter;
-        transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease, filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+        transition:
+            transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 1s ease,
+            filter 1s cubic-bezier(0.16, 1, 0.3, 1);
         display: block;
     }
 
@@ -239,7 +305,12 @@ const {
         position: absolute;
         inset: -2px;
         z-index: -1;
-        background: conic-gradient(from 90deg at 50% 50%, #E2E8F0 0%, #000000 50%, #E2E8F0 100%);
+        background: conic-gradient(
+            from 90deg at 50% 50%,
+            #e2e8f0 0%,
+            #000000 50%,
+            #e2e8f0 100%
+        );
         animation: spinBeam 4s linear infinite;
         border-radius: inherit;
         opacity: 0;
@@ -266,22 +337,30 @@ const {
 
     /* GEMINI ANIMATION FLOW & GLOW PRIMITIVES (DOBRA 4) */
     .font-cursive {
-        font-family: 'Caveat', 'Great Vibes', cursive;
+        font-family: "Caveat", "Great Vibes", cursive;
     }
 
     .font-editorial-italic {
-        font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+        font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
         font-style: italic;
     }
 
     @keyframes marqueeScrollLeft {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
     }
 
     @keyframes marqueeScrollRight {
-        0% { transform: translateX(-50%); }
-        100% { transform: translateX(0); }
+        0% {
+            transform: translateX(-50%);
+        }
+        100% {
+            transform: translateX(0);
+        }
     }
 
     .marquee-track-left {
@@ -325,7 +404,14 @@ const {
         left: -50%;
         width: 200%;
         height: 200%;
-        background: conic-gradient(from 0deg, transparent 0deg, transparent 260deg, rgba(255, 255, 255, 0.25) 300deg, rgba(255, 255, 255, 0.95) 340deg, #ffffff 360deg);
+        background: conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            transparent 260deg,
+            rgba(255, 255, 255, 0.25) 300deg,
+            rgba(255, 255, 255, 0.95) 340deg,
+            #ffffff 360deg
+        );
         animation: spinBeamSlow 3.8s linear infinite;
         pointer-events: none;
     }
@@ -333,7 +419,12 @@ const {
     .glow-box-halo {
         position: absolute;
         inset: -14px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 75%);
+        background: radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(255, 255, 255, 0.05) 50%,
+            transparent 75%
+        );
         border-radius: 2.25rem;
         filter: blur(32px);
         pointer-events: none;
@@ -348,7 +439,9 @@ const {
         inset: 0;
         padding: 1px;
         border-radius: var(--border-radius-before, inherit);
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         background: var(--border-gradient);
@@ -368,9 +461,11 @@ const {
         content: "";
         position: absolute;
         inset: 0px;
-        background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0),
-                rgba(255, 255, 255, 0.8),
-                transparent 60%);
+        background: radial-gradient(
+            400px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.8),
+            transparent 60%
+        );
         opacity: 0;
         transition: opacity 0.4s;
         pointer-events: none;
@@ -400,7 +495,7 @@ const {
     }
 
     ::-webkit-scrollbar-track {
-        background: #EAEAE5;
+        background: #eaeae5;
     }
 
     ::-webkit-scrollbar-thumb {
@@ -417,7 +512,7 @@ const {
         position: relative;
         width: 100%;
         height: 360vh;
-        background-color: #EAEAE5;
+        background-color: #eaeae5;
     }
 
     .hero-stage {
@@ -426,7 +521,7 @@ const {
         height: 100vh;
         height: 100dvh;
         overflow: hidden;
-        background-color: #EAEAE5;
+        background-color: #eaeae5;
     }
 
     /* VISUAL CANVAS, POSTER & VIDEO LAYERS */
@@ -504,17 +599,17 @@ const {
         bottom: 2rem;
         right: 2rem;
         z-index: 40;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: "JetBrains Mono", monospace;
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #1C1917;
+        color: #1c1917;
         background: rgba(255, 255, 255, 0.75);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         padding: 0.35rem 0.75rem;
         border-radius: 9999px;
-        border: 1px solid #D6D3D1;
+        border: 1px solid #d6d3d1;
         display: flex;
         align-items: center;
         gap: 0.65rem;
@@ -530,15 +625,15 @@ const {
         font-size: 0.6875rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #78716C;
+        color: #78716c;
         padding: 0.2rem 0.5rem;
         border-radius: 4px;
         transition: all 0.2s ease;
     }
 
     .engine-toggle-btn.active {
-        background: #1C1917;
-        color: #FFFFFF;
+        background: #1c1917;
+        color: #ffffff;
         font-weight: 600;
     }
 
