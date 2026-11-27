@@ -17,7 +17,7 @@ import WarpText from '../components/WarpText.astro';
     <!-- Barra de Progresso Global na Borda Inferior -->
     <div class="global-scrub-bar fixed bottom-0 left-0 w-full h-[2px] bg-stone-300/40 z-50 pointer-events-none"
         aria-hidden="true">
-        <div class="h-full w-0 bg-stone-900 transition-all duration-75" id="globalScrubFill"></div>
+        <div class="h-full w-full bg-stone-900 origin-left will-change-transform" style="transform: scaleX(0);" id="globalScrubFill"></div>
     </div>
 
     <!-- MAIN HERO (SCRUB TRACK + PALCO PINNED) -->
@@ -32,12 +32,12 @@ import WarpText from '../components/WarpText.astro';
                 <img id="heroInstantPoster" src="/assets/video_frames/frame_0001.jpg" alt="Caneta ARTOOLS"
                     fetchpriority="high" decoding="sync" loading="eager" class="hero-poster" />
 
-                <!-- Primário: Canvas Sequence (Padrão Apple - 60/120fps fluido) -->
-                <canvas id="heroCanvas" class="hero-canvas" aria-label="Caneta ARTOOLS animada no canvas"></canvas>
+                <!-- Primário: Canvas Sequence (Padrão Apple - 60/120fps fluido bidirecional) -->
+                <canvas id="heroCanvas" class="hero-canvas" style="display: block;" aria-label="Caneta ARTOOLS animada no canvas"></canvas>
 
-                <!-- Motor Primário: Vídeo Nativo MP4 em Tela Cheia no Fundo do Hero -->
-                <video id="heroVideo" class="hero-video" tabindex="-1" muted playsinline webkit-playsinline
-                    preload="auto" poster="/assets/video_frames/frame_0001.jpg" src="/assets/videos/video2.mp4" aria-label="Vídeo coreografado da caneta ARTOOLS">
+                <!-- Motor Secundário sob Demanda: Vídeo Nativo MP4 (não bloqueia carregamento inicial) -->
+                <video id="heroVideo" class="hero-video" style="display: none;" tabindex="-1" muted playsinline webkit-playsinline
+                    preload="none" poster="/assets/video_frames/frame_0001.jpg" aria-label="Vídeo coreografado da caneta ARTOOLS">
                     <source src="/assets/videos/video2.mp4" type="video/mp4">
                     <source src="/assets/raw_files/video2.mp4" type="video/mp4">
                     <source src="/video2.mp4" type="video/mp4">
@@ -356,23 +356,23 @@ import WarpText from '../components/WarpText.astro';
          * CONFIGURAÇÃO CENTRALIZADA DA EXPERIÊNCIA
          */
         const CONFIG = {
-            // Engine ativa padrão: 'video' (Vídeo nativo com exato modelo video2.mp4)
-            renderEngine: 'video',
+            // Engine ativa padrão: 'canvas' (Padrão Apple: 60/120fps reais ao rolar para cima e para baixo, zero lag de codec MP4)
+            renderEngine: 'canvas',
 
-            // Vídeo MP4 com o modelo exato fornecido
+            // Vídeo MP4 (carregado apenas sob demanda se o usuário alternar o motor)
             videoSrc: '/assets/videos/video2.mp4',
             videoFallbackSrc: '/assets/raw_files/video2.mp4',
             videoRootFallback: '/video2.mp4',
             seekThreshold: 0.02,
 
-            // Sequência de frames reais (modo alternativo)
+            // Sequência de 192 frames reais em carregamento progressivo (ondas)
             frameCount: 192,
             framePathPrefix: '/assets/video_frames/frame_',
             frameExtension: '.jpg',
 
             // Parâmetros de física e rolagem
             scrubSmoothingVideo: 0.15,
-            scrubSmoothingCanvas: 0.1,
+            scrubSmoothingCanvas: 0.14,
             exploreTargetProgress: 0.65,
 
             // URL para o checkout / página de compra
@@ -495,19 +495,32 @@ import WarpText from '../components/WarpText.astro';
         }
 
         /* ==========================================================================
-           STACK SECUNDÁRIO: CANVAS IMAGE SEQUENCE ENGINE (FALLBACK / MODO ALTERNATIVO)
+           STACK PRINCIPAL: APPLE-STYLE CANVAS IMAGE SEQUENCE ENGINE (120FPS BIDIRECIONAL)
+           Carregamento progressivo em ondas + ImageBitmap off-main-thread + Lerp delta-time
            ========================================================================== */
         class AppleStyleCanvasScrubber {
             constructor(canvasElement, config) {
                 this.canvas = canvasElement;
-                this.ctx = canvasElement.getContext('2d', { alpha: false });
+                this.ctx = canvasElement.getContext('2d', { alpha: false, desynchronized: true });
                 this.config = config;
                 this.frameCount = config.frameCount;
-                this.images = new Array(this.frameCount);
+                this.frames = new Array(this.frameCount);
                 this.loadedCount = 0;
-                this.currentFrameIndex = 0;
-                this.isReady = false;
 
+                // Estado de interpolação contínua (suave subindo e descendo)
+                this.targetFrame = 0;
+                this.currentFrame = 0;
+                this.lastDrawnIndex = -1;
+                this.lastTimestamp = 0;
+                this.isReady = false;
+                this.rafId = null;
+
+                // Cache de dimensões para zero layout thrashing durante o scroll
+                this.cw = 0;
+                this.ch = 0;
+                this.dpr = 1;
+
+                this._updateCanvasSize();
                 this._init();
             }
 
@@ -516,92 +529,196 @@ import WarpText from '../components/WarpText.astro';
                 return `${this.config.framePathPrefix}${numStr}${this.config.frameExtension}`;
             }
 
-            _init() {
-                for (let i = 0; i < this.frameCount; i++) {
-                    const img = new Image();
-                    img.src = this._getFrameUrl(i);
-                    img.onload = () => {
-                        this.images[i] = img;
-                        this.loadedCount++;
-                        if (!this.isReady && i === 0) {
-                            this.isReady = true;
-                            this.drawFrame(0);
-                        }
-                        if (i === this.currentFrameIndex) {
-                            this.drawFrame(i);
-                        }
-                    };
-                }
-            }
+            _updateCanvasSize() {
+                this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.cw = this.canvas.clientWidth || window.innerWidth;
+                this.ch = this.canvas.clientHeight || window.innerHeight;
 
-            setNormalizedProgress(progress) {
-                const safeProgress = Math.max(0, Math.min(1, progress));
-                const targetIndex = Math.min(
-                    this.frameCount - 1,
-                    Math.floor(safeProgress * (this.frameCount - 1))
-                );
-                this.currentFrameIndex = targetIndex;
-                this.drawFrame(targetIndex);
-            }
-
-            drawFrame(index) {
-                let imgToDraw = this.images[index];
-                if (!imgToDraw || !imgToDraw.complete || imgToDraw.naturalWidth === 0) {
-                    for (let delta = 1; delta < this.frameCount; delta++) {
-                        if (index - delta >= 0 && this.images[index - delta] && this.images[index - delta].complete && this.images[index - delta].naturalWidth > 0) {
-                            imgToDraw = this.images[index - delta];
-                            break;
-                        }
-                        if (index + delta < this.frameCount && this.images[index + delta] && this.images[index + delta].complete && this.images[index + delta].naturalWidth > 0) {
-                            imgToDraw = this.images[index + delta];
-                            break;
-                        }
-                    }
-                }
-
-                if (!imgToDraw || !imgToDraw.complete || imgToDraw.naturalWidth === 0) return;
-
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const cw = this.canvas.clientWidth || window.innerWidth;
-                const ch = this.canvas.clientHeight || window.innerHeight;
-
-                const targetW = Math.floor(cw * dpr);
-                const targetH = Math.floor(ch * dpr);
+                const targetW = Math.floor(this.cw * this.dpr);
+                const targetH = Math.floor(this.ch * this.dpr);
 
                 if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
                     this.canvas.width = targetW;
                     this.canvas.height = targetH;
                 }
+            }
 
-                this.ctx.save();
-                this.ctx.scale(dpr, dpr);
+            _buildProgressiveOrder() {
+                const order = [];
+                const added = new Uint8Array(this.frameCount);
+                const push = (i) => {
+                    if (i >= 0 && i < this.frameCount && !added[i]) {
+                        added[i] = 1;
+                        order.push(i);
+                    }
+                };
 
-                const imgW = imgToDraw.naturalWidth || 1280;
-                const imgH = imgToDraw.naturalHeight || 720;
+                // Onda 0: primeiro e último frame imediatamente
+                push(0);
+                push(this.frameCount - 1);
+
+                // Onda 1: 16 keyframes espaçados (rotação completa instantânea em ~100ms)
+                for (let i = 0; i < this.frameCount; i += 12) push(i);
+
+                // Onda 2: 48 frames (passo 4 — fluidez alta imediata)
+                for (let i = 0; i < this.frameCount; i += 4) push(i);
+
+                // Onda 3: passo 2 (96 frames)
+                for (let i = 0; i < this.frameCount; i += 2) push(i);
+
+                // Onda 4: todos os 192 frames completos em segundo plano
+                for (let i = 0; i < this.frameCount; i++) push(i);
+
+                return order;
+            }
+
+            async _loadSingleFrame(index) {
+                const url = this._getFrameUrl(index);
+                try {
+                    if (typeof createImageBitmap === 'function') {
+                        const res = await fetch(url, { priority: index === 0 ? 'high' : 'low' });
+                        if (!res.ok) return;
+                        const blob = await res.blob();
+                        const bitmap = await createImageBitmap(blob);
+                        this.frames[index] = bitmap;
+                    } else {
+                        await new Promise((resolve) => {
+                            const img = new Image();
+                            img.decoding = 'async';
+                            img.onload = () => {
+                                this.frames[index] = img;
+                                resolve();
+                            };
+                            img.onerror = resolve;
+                            img.src = url;
+                        });
+                    }
+
+                    this.loadedCount++;
+                    if (index === 0 && !this.isReady) {
+                        this.isReady = true;
+                        this.drawFrame(0, true);
+                        const poster = document.getElementById('heroInstantPoster');
+                        if (poster && poster.style.opacity !== '0') {
+                            poster.style.opacity = '0';
+                        }
+                    } else if (Math.abs(index - Math.round(this.currentFrame)) <= 2) {
+                        this.drawFrame(Math.round(this.currentFrame), true);
+                    }
+                } catch (e) { }
+            }
+
+            _init() {
+                const queue = this._buildProgressiveOrder();
+                let cursor = 0;
+                const concurrency = 6; // Limita requisições simultâneas para não travar rede/CPU
+
+                const worker = async () => {
+                    while (cursor < queue.length) {
+                        const nextIndex = queue[cursor++];
+                        await this._loadSingleFrame(nextIndex);
+                    }
+                };
+
+                // Carrega o frame 0 com prioridade máxima e depois inicia a fila controlada
+                this._loadSingleFrame(queue[cursor++]).then(() => {
+                    for (let w = 0; w < concurrency; w++) {
+                        worker();
+                    }
+                });
+
+                this._loop = this._loop.bind(this);
+                this.rafId = requestAnimationFrame(this._loop);
+            }
+
+            setNormalizedProgress(progress) {
+                const safeProgress = Math.max(0, Math.min(1, progress));
+                this.targetFrame = safeProgress * (this.frameCount - 1);
+            }
+
+            _loop(timestamp) {
+                const dt = this.lastTimestamp ? Math.min((timestamp - this.lastTimestamp) / 1000, 0.05) : 1 / 60;
+                this.lastTimestamp = timestamp;
+
+                const diff = this.targetFrame - this.currentFrame;
+                if (Math.abs(diff) > 0.01) {
+                    // Lerp normalizado por delta-time: igualmente sedoso em 60Hz, 120Hz e 144Hz (subindo e descendo)
+                    const smoothing = this.config.scrubSmoothingCanvas || 0.14;
+                    const factor = 1 - Math.pow(1 - smoothing, dt * 60);
+                    this.currentFrame += diff * factor;
+                    const idx = Math.max(0, Math.min(this.frameCount - 1, Math.round(this.currentFrame)));
+                    if (idx !== this.lastDrawnIndex) {
+                        this.drawFrame(idx, false);
+                    }
+                } else if (Math.abs(diff) > 0) {
+                    this.currentFrame = this.targetFrame;
+                    const idx = Math.max(0, Math.min(this.frameCount - 1, Math.round(this.currentFrame)));
+                    if (idx !== this.lastDrawnIndex) {
+                        this.drawFrame(idx, false);
+                    }
+                }
+
+                this.rafId = requestAnimationFrame(this._loop);
+            }
+
+            drawFrame(index, force = false) {
+                let frameToDraw = this.frames[index];
+                let resolvedIndex = index;
+
+                if (!frameToDraw) {
+                    for (let delta = 1; delta < this.frameCount; delta++) {
+                        if (index - delta >= 0 && this.frames[index - delta]) {
+                            frameToDraw = this.frames[index - delta];
+                            resolvedIndex = index - delta;
+                            break;
+                        }
+                        if (index + delta < this.frameCount && this.frames[index + delta]) {
+                            frameToDraw = this.frames[index + delta];
+                            resolvedIndex = index + delta;
+                            break;
+                        }
+                    }
+                }
+
+                if (!frameToDraw) return;
+                if (!force && resolvedIndex === this.lastDrawnIndex) return;
+                this.lastDrawnIndex = resolvedIndex;
+
+                const cw = this.cw || window.innerWidth;
+                const ch = this.ch || window.innerHeight;
+                const dpr = this.dpr;
+
+                const imgW = frameToDraw.width || frameToDraw.naturalWidth || 1280;
+                const imgH = frameToDraw.height || frameToDraw.naturalHeight || 720;
                 const imgAspect = imgW / imgH;
                 const canvasAspect = cw / ch;
 
                 let renderW, renderH, offsetX, offsetY;
+                const focalY = window.innerWidth <= 768 ? 0.65 : 0.5;
 
                 if (canvasAspect > imgAspect) {
                     renderW = cw;
                     renderH = cw / imgAspect;
                     offsetX = 0;
-                    offsetY = (ch - renderH) * 0.5;
+                    offsetY = (ch - renderH) * focalY;
                 } else {
                     renderH = ch;
                     renderW = ch * imgAspect;
-                    const focalX = window.innerWidth > 768 ? 0.60 : 0.5;
-                    offsetX = (cw - renderW) * focalX;
-                    offsetY = (ch - renderH) * 0.5;
+                    offsetX = (cw - renderW) * 0.5;
+                    offsetY = (ch - renderH) * focalY;
                 }
 
-                this.ctx.drawImage(imgToDraw, offsetX, offsetY, renderW, renderH);
-                this.ctx.restore();
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.ctx.drawImage(frameToDraw, offsetX, offsetY, renderW, renderH);
             }
 
             resize() {
-                this.drawFrame(this.currentFrameIndex);
+                this._updateCanvasSize();
+                this.drawFrame(Math.max(0, Math.min(this.frameCount - 1, Math.round(this.currentFrame))), true);
+            }
+
+            destroy() {
+                if (this.rafId) cancelAnimationFrame(this.rafId);
             }
         }
 
@@ -681,22 +798,23 @@ import WarpText from '../components/WarpText.astro';
             // Registro do GSAP ScrollTrigger
             gsap.registerPlugin(ScrollTrigger);
 
-            // Instanciação do Motor de Vídeo MP4 (Modelo Exato Fornecido)
+            // Instanciação Otimizada: Canvas Sequence como motor principal (vídeo MP4 só carrega sob demanda)
             let activeEngine = CONFIG.renderEngine;
-            const videoScrubber = new PrecisionVideoScrubber(heroVideo);
+            let videoScrubber = null;
             const canvasScrubber = new AppleStyleCanvasScrubber(heroCanvas, CONFIG);
 
             function switchEngine(mode) {
                 activeEngine = mode;
-                const poster = document.getElementById('heroInstantPoster');
                 if (mode === 'canvas') {
-                    if (poster) poster.style.display = 'none';
                     heroCanvas.style.display = 'block';
                     heroVideo.style.display = 'none';
                     if (btnEngineCanvas) btnEngineCanvas.classList.add('active');
                     if (btnEngineVideo) btnEngineVideo.classList.remove('active');
                     canvasScrubber.resize();
                 } else {
+                    if (!videoScrubber && heroVideo) {
+                        videoScrubber = new PrecisionVideoScrubber(heroVideo);
+                    }
                     heroCanvas.style.display = 'none';
                     heroVideo.style.display = 'block';
                     if (btnEngineCanvas) btnEngineCanvas.classList.remove('active');
@@ -707,7 +825,7 @@ import WarpText from '../components/WarpText.astro';
 
             if (btnEngineCanvas) btnEngineCanvas.addEventListener('click', () => switchEngine('canvas'));
             if (btnEngineVideo) btnEngineVideo.addEventListener('click', () => switchEngine('video'));
-            switchEngine('video'); // Vídeo nativo como padrão absoluto
+            switchEngine(CONFIG.renderEngine);
 
             // ======================================================================
             // 1. ANIMAÇÃO DE ENTRADA: CLASSES DO DESIGN SYSTEM (.reveal.active & .reveal-active)
@@ -722,50 +840,41 @@ import WarpText from '../components/WarpText.astro';
             });
 
             // ======================================================================
-            // 2. SINCRONIZAÇÃO DIRETA DE SCRUBBING (GARANTE MOVIMENTO CONTÍNUO E FLUIDO)
+            // 2. SINCRONIZAÇÃO DIRETA DE SCRUBBING (ZERO LAYOUT THRASHING)
             // ======================================================================
-            function updateHeroScroll(progressFromTrigger) {
-                let p = progressFromTrigger;
-                if (typeof p !== 'number') {
-                    const rect = heroTrack.getBoundingClientRect();
-                    const totalScrollable = heroTrack.offsetHeight - window.innerHeight;
-                    if (totalScrollable > 0) {
-                        const scrolled = -rect.top;
-                        p = Math.max(0, Math.min(1, scrolled / totalScrollable));
-                    } else {
-                        p = 0;
-                    }
-                }
+            let pointerEventsLocked = false;
+            const instantPoster = document.getElementById('heroInstantPoster');
 
-                if (activeEngine === 'video') {
+            function updateHeroScroll(progressFromTrigger) {
+                const p = typeof progressFromTrigger === 'number'
+                    ? Math.max(0, Math.min(1, progressFromTrigger))
+                    : 0;
+
+                if (activeEngine === 'video' && videoScrubber) {
                     videoScrubber.setProgress(p);
                 } else {
                     canvasScrubber.setNormalizedProgress(p);
                 }
 
-                const poster = document.getElementById('heroInstantPoster');
-                if (poster && p > 0.005 && poster.style.opacity !== '0') {
-                    poster.style.opacity = '0';
+                if (instantPoster && p > 0.005 && instantPoster.style.opacity !== '0') {
+                    instantPoster.style.opacity = '0';
                 }
 
                 if (globalScrubFill) {
-                    globalScrubFill.style.width = (p * 100).toFixed(1) + "%";
+                    globalScrubFill.style.transform = `scaleX(${p.toFixed(4)})`;
                 }
 
-                if (p > 0.25) {
-                    if (heroLeftContent) heroLeftContent.style.pointerEvents = "none";
-                    if (editorialRail) editorialRail.style.pointerEvents = "none";
-                } else {
-                    if (heroLeftContent) heroLeftContent.style.pointerEvents = "auto";
-                    if (editorialRail) editorialRail.style.pointerEvents = "auto";
+                const shouldLock = p > 0.25;
+                if (shouldLock !== pointerEventsLocked) {
+                    pointerEventsLocked = shouldLock;
+                    const pe = shouldLock ? "none" : "auto";
+                    if (heroLeftContent) heroLeftContent.style.pointerEvents = pe;
+                    if (editorialRail) editorialRail.style.pointerEvents = pe;
                 }
             }
 
-            window.addEventListener('scroll', () => updateHeroScroll(), { passive: true });
-            if (lenis) lenis.on('scroll', () => updateHeroScroll());
-
             // ======================================================================
-            // 3. TIMELINE MESTRE COM PINNING COMPACTO E AMORTECIMENTO SUAVE (ROLAGEM LENTA)
+            // 3. TIMELINE MESTRE COM PINNING FLUIDO (SINCRONIZADO COM LENIS + CANVAS LERP)
             // ======================================================================
             const masterHeroTimeline = gsap.timeline({
                 scrollTrigger: {
@@ -773,20 +882,18 @@ import WarpText from '../components/WarpText.astro';
                     pin: heroStage,
                     start: "top top",
                     end: "bottom bottom",
-                    scrub: 0.6,
+                    scrub: true,
                     onUpdate: (self) => {
                         updateHeroScroll(self.progress);
                     }
                 }
             });
 
-            // Os textos, botões e elementos da referência visual PERMANECEM VISÍVEIS durante a rotação da caneta!
-            // Eles só realizam a transição suave de saída no final da rolagem (após 78% da rotação) para dar lugar à Dobra 2.
+            // Transição suave GPU-only (sem filter: blur que causa repaint pesado) no final da dobra
             masterHeroTimeline
                 .to(heroLeftContent, {
                     y: -35,
                     opacity: 0,
-                    filter: "blur(8px)",
                     duration: 0.2,
                     ease: "power2.in"
                 }, 0.78)
