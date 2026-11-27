@@ -79,7 +79,7 @@ import WarpText from '../components/WarpText.astro';
                             <span>Explorar ↓</span>
                         </a>
 
-                        <a href="/pagina2" id="btnHeroBuy"
+                        <a href="/catalogo" id="btnHeroBuy"
                             class="bg-white/90 border border-stone-300 text-stone-900 px-7 py-3 rounded-none font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white hover:border-stone-400 transition-all cursor-pointer shadow-none">
                             <span>Saiba Mais</span>
                         </a>
@@ -330,8 +330,8 @@ import WarpText from '../components/WarpText.astro';
                     aria-label="Fechar janela"
                 />
             </div>
-            <h3 class="font-display text-xl font-semibold text-stone-900 mb-2" id="modalTitle">Destino de Compra não
-                configurado</h3>
+            <h2 class="font-display text-xl font-semibold text-stone-900 mb-2" id="modalTitle">Destino de Compra não
+                configurado</h2>
             <p class="font-sans text-sm text-stone-600 leading-relaxed mb-6">
                 Conforme as regras do projeto, nenhum destino fictício de checkout foi simulado. Para ativar a compra
                 direta, configure a propriedade <strong>buyUrl</strong> no objeto de configuração no início do script:
@@ -651,7 +651,7 @@ import WarpText from '../components/WarpText.astro';
                 modalBox.classList.add('translate-y-4');
             };
 
-            // btnHeroBuy é "Saiba Mais" e navega diretamente para /pagina2
+            // btnHeroBuy é "Saiba Mais" e navega diretamente para /catalogo
             if (btnNavBuy) btnNavBuy.addEventListener('click', openBuyNotice);
             if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeBuyNotice);
             if (modalOkBtn) modalOkBtn.addEventListener('click', closeBuyNotice);
