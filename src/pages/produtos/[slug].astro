@@ -339,6 +339,7 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
           <input
             type="text"
             id="notifyName"
+            name="nome"
             required
             placeholder="Digite seu nome"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -356,6 +357,7 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
           <input
             type="tel"
             id="notifyPhone"
+            name="telefone"
             required
             placeholder="(11) 99999-9999"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -373,6 +375,7 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
           <input
             type="email"
             id="notifyEmail"
+            name="email"
             required
             placeholder="seuemail@exemplo.com"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -383,6 +386,11 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
           Seus dados serão utilizados exclusivamente para notificação de
           liberação deste lote.
         </p>
+
+        <div
+          id="notifyStatusMsg"
+          class="hidden text-xs font-mono text-center py-2 px-3 border rounded-none"
+        ></div>
 
         <div class="flex items-center justify-end gap-3 pt-2">
           <Button
@@ -397,6 +405,7 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
 
           <Button
             type="submit"
+            id="notifySubmitBtn"
             rounded="rounded-none"
             variant="primary"
             size="sm"
@@ -494,6 +503,10 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
       }
     }
 
+    // URL do Google Apps Script para registro dos leads na planilha
+    const NOTIFY_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbzp9Ql5Uy7ZJAtDdMQvkDFSEjfNGeL03couFnL1P9zwB-9xnLgSqj9IWR0AVIpZBBJL/exec";
+
     // Funções do Modal de Aviso
     function openNotifyModal(productName, productSlug) {
       currentNotifyProduct = {
@@ -516,6 +529,8 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
       const prodEl = document.getElementById("notifyProductName");
       const form = document.getElementById("notifyForm");
       const success = document.getElementById("notifySuccessMsg");
+      const statusMsg = document.getElementById("notifyStatusMsg");
+      const submitBtn = document.getElementById("notifySubmitBtn");
       const nameInput = document.getElementById("notifyName");
       const phoneInput = document.getElementById("notifyPhone");
       const emailInput = document.getElementById("notifyEmail");
@@ -525,6 +540,8 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
       if (prodEl) prodEl.textContent = productName;
       if (form) form.classList.remove("hidden");
       if (success) success.classList.add("hidden");
+      if (statusMsg) statusMsg.classList.add("hidden");
+      if (submitBtn) submitBtn.disabled = false;
       if (nameInput) nameInput.value = "";
       if (phoneInput) phoneInput.value = "";
       if (emailInput) emailInput.value = "";
@@ -550,11 +567,15 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
 
     const initProduto = () => {
       const modal = document.getElementById("notifyModalBackdrop");
-      if (!modal) return;
+      if (!modal || modal.dataset.bound === "true") return;
+      modal.dataset.bound = "true";
+
       const closeBtn = document.getElementById("closeNotifyModalBtn");
       const cancelBtn = document.getElementById("cancelNotifyBtn");
       const form = document.getElementById("notifyForm");
       const success = document.getElementById("notifySuccessMsg");
+      const statusMsg = document.getElementById("notifyStatusMsg");
+      const submitBtn = document.getElementById("notifySubmitBtn");
       const phoneInput = document.getElementById("notifyPhone");
 
       // Máscara automática de telefone
@@ -581,22 +602,62 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
         if (e.key === "Escape") closeNotifyModal();
       });
 
-      form?.addEventListener("submit", (e) => {
+      form?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        // Dispara medição da confirmação de cadastro no "Avise-me" (sem dados pessoais/PII)
-        trackAviseMeEvent(
-          "cadastro_avise_me",
+
+        const productName =
           currentNotifyProduct.name ||
-            document.getElementById("notifyProductName")?.textContent?.trim() ||
-            "",
-          currentNotifyProduct.slug
-        );
-        if (form && success) {
-          form.classList.add("hidden");
-          success.classList.remove("hidden");
-          setTimeout(() => {
-            closeNotifyModal();
-          }, 2000);
+          document.getElementById("notifyProductName")?.textContent?.trim() ||
+          "";
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusMsg) {
+          statusMsg.textContent = "Enviando dados...";
+          statusMsg.className =
+            "text-xs font-mono text-center py-2 px-3 border border-stone-200 bg-stone-50 text-stone-600 rounded-none";
+        }
+
+        const formData = new FormData(form);
+        const data = {
+          ...Object.fromEntries(formData.entries()),
+          produto: productName,
+          calibre: getSelectedCaliber(),
+        };
+
+        try {
+          await fetch(NOTIFY_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8",
+            },
+            body: JSON.stringify(data),
+          });
+
+          // Dispara medição da confirmação de cadastro no "Avise-me" (sem dados pessoais/PII)
+          trackAviseMeEvent(
+            "cadastro_avise_me",
+            productName,
+            currentNotifyProduct.slug
+          );
+
+          form.reset();
+          if (statusMsg) statusMsg.classList.add("hidden");
+          if (form && success) {
+            form.classList.add("hidden");
+            success.classList.remove("hidden");
+            setTimeout(() => {
+              closeNotifyModal();
+            }, 2000);
+          }
+        } catch (err) {
+          if (statusMsg) {
+            statusMsg.textContent = "Erro ao enviar. Tente novamente.";
+            statusMsg.className =
+              "text-xs font-mono text-center py-2 px-3 border border-red-200 bg-red-50 text-red-700 rounded-none";
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       });
     };

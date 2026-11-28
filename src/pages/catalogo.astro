@@ -195,6 +195,7 @@ import { pens } from "../data/pens";
           <input
             type="text"
             id="notifyName"
+            name="nome"
             required
             placeholder="Digite seu nome"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -212,6 +213,7 @@ import { pens } from "../data/pens";
           <input
             type="tel"
             id="notifyPhone"
+            name="telefone"
             required
             placeholder="(11) 99999-9999"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -229,6 +231,7 @@ import { pens } from "../data/pens";
           <input
             type="email"
             id="notifyEmail"
+            name="email"
             required
             placeholder="seuemail@exemplo.com"
             class="w-full px-3 py-2 bg-stone-50 border border-stone-300 text-stone-900 font-sans text-xs sm:text-sm placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition-all rounded-none"
@@ -239,6 +242,11 @@ import { pens } from "../data/pens";
           Seus dados serão utilizados exclusivamente para notificação de
           liberação deste lote.
         </p>
+
+        <div
+          id="notifyStatusMsg"
+          class="hidden text-xs font-mono text-center py-2 px-3 border rounded-none"
+        ></div>
 
         <div class="flex items-center justify-end gap-3 pt-2">
           <Button
@@ -253,6 +261,7 @@ import { pens } from "../data/pens";
 
           <Button
             type="submit"
+            id="notifySubmitBtn"
             rounded="rounded-none"
             variant="primary"
             size="sm"
@@ -277,12 +286,17 @@ import { pens } from "../data/pens";
 
   <!-- Script Interativo do Modal de Notificação -->
   <script is:inline>
+    const NOTIFY_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbzp9Ql5Uy7ZJAtDdMQvkDFSEjfNGeL03couFnL1P9zwB-9xnLgSqj9IWR0AVIpZBBJL/exec";
+
     function openNotifyModal(productName) {
       const modal = document.getElementById("notifyModalBackdrop");
       const box = document.getElementById("notifyModalBox");
       const prodEl = document.getElementById("notifyProductName");
       const form = document.getElementById("notifyForm");
       const success = document.getElementById("notifySuccessMsg");
+      const statusMsg = document.getElementById("notifyStatusMsg");
+      const submitBtn = document.getElementById("notifySubmitBtn");
       const nameInput = document.getElementById("notifyName");
       const phoneInput = document.getElementById("notifyPhone");
       const emailInput = document.getElementById("notifyEmail");
@@ -292,6 +306,8 @@ import { pens } from "../data/pens";
       if (prodEl) prodEl.textContent = productName;
       if (form) form.classList.remove("hidden");
       if (success) success.classList.add("hidden");
+      if (statusMsg) statusMsg.classList.add("hidden");
+      if (submitBtn) submitBtn.disabled = false;
       if (nameInput) nameInput.value = "";
       if (phoneInput) phoneInput.value = "";
       if (emailInput) emailInput.value = "";
@@ -317,7 +333,9 @@ import { pens } from "../data/pens";
 
     const initCatalogo = () => {
       const modal = document.getElementById("notifyModalBackdrop");
-      if (!modal) return;
+      if (!modal || modal.dataset.bound === "true") return;
+      modal.dataset.bound = "true";
+
       const phoneInput = document.getElementById("notifyPhone");
       phoneInput?.addEventListener("input", (e) => {
         let val = e.target.value.replace(/\D/g, "");
@@ -334,6 +352,8 @@ import { pens } from "../data/pens";
       const cancelBtn = document.getElementById("cancelNotifyBtn");
       const form = document.getElementById("notifyForm");
       const success = document.getElementById("notifySuccessMsg");
+      const statusMsg = document.getElementById("notifyStatusMsg");
+      const submitBtn = document.getElementById("notifySubmitBtn");
 
       closeBtn?.addEventListener("click", closeNotifyModal);
       cancelBtn?.addEventListener("click", closeNotifyModal);
@@ -346,14 +366,53 @@ import { pens } from "../data/pens";
         if (e.key === "Escape") closeNotifyModal();
       });
 
-      form?.addEventListener("submit", (e) => {
+      form?.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (form && success) {
-          form.classList.add("hidden");
-          success.classList.remove("hidden");
-          setTimeout(() => {
-            closeNotifyModal();
-          }, 2000);
+
+        const productName =
+          document.getElementById("notifyProductName")?.textContent?.trim() ||
+          "";
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusMsg) {
+          statusMsg.textContent = "Enviando dados...";
+          statusMsg.className =
+            "text-xs font-mono text-center py-2 px-3 border border-stone-200 bg-stone-50 text-stone-600 rounded-none";
+        }
+
+        const formData = new FormData(form);
+        const data = {
+          ...Object.fromEntries(formData.entries()),
+          produto: productName,
+        };
+
+        try {
+          await fetch(NOTIFY_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8",
+            },
+            body: JSON.stringify(data),
+          });
+
+          form.reset();
+          if (statusMsg) statusMsg.classList.add("hidden");
+          if (form && success) {
+            form.classList.add("hidden");
+            success.classList.remove("hidden");
+            setTimeout(() => {
+              closeNotifyModal();
+            }, 2000);
+          }
+        } catch (err) {
+          if (statusMsg) {
+            statusMsg.textContent = "Erro ao enviar. Tente novamente.";
+            statusMsg.className =
+              "text-xs font-mono text-center py-2 px-3 border border-red-200 bg-red-50 text-red-700 rounded-none";
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       });
     };
