@@ -449,7 +449,7 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
       });
     });
 
-    // Helper de medição para Google Tag Manager / Google Analytics (GA4)
+    // Helper de medição para Google Tag Manager / Google Analytics (GA4) e Meta Pixel
     let currentNotifyProduct = { name: "", slug: "" };
 
     function getSelectedCaliber() {
@@ -462,15 +462,36 @@ const thumbLabels = ["01 • Studio", "02 • Ponta", "03 • Detalhe", "04 • 
         productSlug ||
         window.location.pathname.split("/").filter(Boolean).pop() ||
         "";
+      const caliber = getSelectedCaliber();
 
+      // Google Tag Manager / GA4
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: eventName,
         produto_nome: productName,
         produto_slug: slug,
-        calibre_selecionado: getSelectedCaliber(),
+        calibre_selecionado: caliber,
         page_path: window.location.pathname,
       });
+
+      // Meta Pixel
+      if (typeof window.fbq === "function") {
+        const metaPayload = {
+          content_name: productName,
+          content_ids: slug ? [slug] : [],
+          content_type: "product",
+          produto_nome: productName,
+          produto_slug: slug,
+          calibre_selecionado: caliber,
+          page_path: window.location.pathname,
+        };
+
+        window.fbq("trackCustom", eventName, metaPayload);
+
+        if (eventName === "cadastro_avise_me") {
+          window.fbq("track", "Lead", metaPayload);
+        }
+      }
     }
 
     // Funções do Modal de Aviso
